@@ -50,8 +50,14 @@ Se já clonou o projeto, pare o bot com **Ctrl+C**, entre na pasta, rode `git pu
 Para instalar o yt-dlp em um ambiente separado:
 
 ```sh
-pkg install python
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:3f3e1c2dcf4433ea230f5a8f6226211d28148d8b033ffbfe02a195c6240ecbf3 -->
+
+pkg install python python-ensurepip-wheels
 python -m venv "$HOME/.local/share/quanxi-ytdlp"
+
+<!-- /coderabbit-ai-generated:v1 -->
 "$HOME/.local/share/quanxi-ytdlp/bin/pip" install --upgrade yt-dlp
 ```
 
