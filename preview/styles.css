@@ -1,0 +1,140 @@
+:root {
+  color-scheme: dark;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+  background: #131116;
+  color: #f1e9ee;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header,
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 1.25rem;
+}
+header {
+  border-bottom: 1px solid #4e2b37;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header a {
+  font:
+    700 1.6rem Georgia,
+    serif;
+  letter-spacing: 0.12em;
+  color: #ffd3df;
+  text-decoration: none;
+}
+header p,
+section > p {
+  color: #ddbec7;
+  margin: 0;
+}
+.language-switch {
+  display: flex;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+.language-switch a {
+  font:
+    600 0.9rem/1.4 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #6d4351;
+  border-radius: 7px;
+}
+.language-switch a[aria-current="true"] {
+  background: #6a3448;
+  color: white;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+nav {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+}
+nav a {
+  color: #eadde1;
+  text-decoration: none;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+}
+nav a:hover,
+nav a[aria-current="page"] {
+  background: #502839;
+  color: white;
+}
+.mobile-categories {
+  display: none;
+}
+h1 {
+  margin: 0 0 0.75rem;
+  font-family: Georgia, serif;
+}
+article {
+  display: grid;
+  grid-template-columns: minmax(120px, 32%) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  background: #211a22;
+  border: 1px solid #4e2b37;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+pre {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+@media (max-width: 650px) {
+  main,
+  article {
+    grid-template-columns: 1fr;
+  }
+  .desktop-categories {
+    display: none;
+  }
+  .mobile-categories {
+    display: block;
+    border: 1px solid #6d4351;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+  }
+  .mobile-categories summary {
+    cursor: pointer;
+    color: #ffd3df;
+    font-weight: 600;
+  }
+  .mobile-categories summary:focus-visible {
+    outline: 2px solid #ffd3df;
+    outline-offset: 3px;
+  }
+  .mobile-categories nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 0.65rem;
+  }
+  img {
+    max-width: 240px;
+  }
+}

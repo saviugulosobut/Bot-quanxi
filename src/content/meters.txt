@@ -1,0 +1,160 @@
+# Personalidade
+inteligencia|Inteligência de roteiro|ligar pistas antes do narrador
+criatividade|Criatividade|inventar uma saída onde só havia parede
+carisma|Carisma|fazer a plateia pedir bis
+ego|Ego de protagonista|exigir o próprio tema de abertura
+frieza|Frieza cênica|encarar o caos sem derrubar o chá
+bondade|Bondade|dividir o último bolo do esconderijo
+coragem|Coragem|abrir a porta que diz claramente “não abra”
+vergonha|Vergonha alheia|desviar o olhar na cena do karaokê
+arrogancia|Arrogância de cena|pedir um espelho antes da missão
+sinceridade|Sinceridade|responder com a verdade quando o álibi era mais fácil
+falsidade|Farsa de palco|interpretar duas versões da mesma história
+drama|Dramaticidade|transformar um atraso em final de temporada
+paciencia|Paciência|esperar a chaleira sem olhar o relógio
+impulsividade|Impulsividade|apertar o botão antes de ler o aviso
+curiosidade|Curiosidade|investigar a caixa que ninguém tocou
+# Comédia
+gay|Brilho de parada fictícia|comandar um desfile imaginário
+lesbica|Energia de romance fictício|protagonizar um encontro inventado
+gado|Fã da primeira fila|chegar cedo para aplaudir o crush da novela
+corno|Reviravolta de novela|descobrir que o roteiro tinha um triângulo amoroso
+fofoqueiro|Repórter da novela|publicar um furo sobre demônios imaginários
+talarico|Confusão romântica de novela|entrar na cena errada com flores
+mentiroso|Blefe de teatro|inventar um passado para um personagem
+preguica|Preguiça|delegar ao travesseiro os planos da manhã
+sortudo|Sorte de bolso|achar a chave no primeiro bolso
+azarado|Azar de desenho|pisar no único balde da calçada
+encalhado|Romance fora de temporada|encontrar o cupido em férias
+ciumento|Ciúme de cena|suspeitar até da cadeira vazia
+traidor|Reviravolta de roteiro|trocar de equipe no episódio final
+semfiltro|Microfone sem filtro|dizer a fala que estava fora do roteiro
+semfuturo|Caos do amanhã|marcar reunião num dia que não existe
+# Vilania fictícia
+vilao|Energia de vilão|entrar ao som de um órgão desafinado
+chefao|Energia de chefão|reservar uma segunda fase depois dos créditos
+tirania|Tirania de conto|proibir feriados num reino de papel
+autoritarismo|Decreto fictício|legislar sobre o tamanho das capas
+caos|Caos|trocar as placas da masmorra
+ambicao|Ambição|disputar um trono que ainda não foi construído
+manipulacao|Intriga de ficção|plantar uma pista que muda a cena
+destruicao|Demolição cenográfica|derrubar uma cidade de papelão
+friezaextrema|Gelo de vilão|congelar a sala do trono
+perigo|Perigo de personagem|disparar o alarme colorido do roteiro
+maldade|Maldade de conto|roubar todos os biscoitos do castelo imaginário
+dominio|Presença de chefia|calar a banda antes do discurso
+monologo|Monólogo de antagonista|explicar um plano antes que ele dê errado
+armadilha|Armadilha cenográfica|esconder uma mola sob o tapete
+rival|Rivalidade fictícia|aparecer no mesmo telhado antes do herói
+# Sobrevivência
+apocalipse|Sobrevivência no apocalipse|montar abrigo antes do blecaute
+zumbi|Sobrevivência zumbi|passar pelo mercado sem derrubar uma lata
+protagonista|Protagonismo|encontrar a saída no último capítulo
+eliminadoprimeiro|Primeira eliminação fictícia|investigar sozinho o porão barulhento
+ultimosobrevivente|Último sobrevivente|manter a lanterna acesa até o amanhecer
+lideranca|Liderança de equipe|reunir a expedição no ponto de encontro
+estrategia|Estratégia|guardar um plano reserva para a ponte
+resistencia|Resistência|atravessar a tempestade com botas encharcadas
+floresta|Sobrevivência na floresta|encontrar água antes de escurecer
+deserto|Travessia do deserto|seguir a sombra entre as dunas
+naufrago|Sobrevivência em ilha|construir uma jangada com tábuas soltas
+furtividade|Furtividade|passar pela biblioteca sem fazer o piso ranger
+reflexo|Reflexos|pegar a xícara antes de tocar o chão
+orientacao|Navegação|achar o norte com o mapa de cabeça para baixo
+inventividade|Improviso de campo|reparar a mochila com barbante e uma caneta
+# Cenários absurdos
+presoprimeiro|Prisão de desenho|acabar detido por roubar o bolo de borracha
+vendergrupo|Venda fictícia do grupo|trocar o esconderijo por duas pizzas de mentirinha
+trairtodos|Virada de equipe|trocar de capa no intervalo da peça
+ricoprimeiro|Fortuna de tabuleiro|comprar a rua antes dos outros jogadores
+expulsoilha|Expulsão de reality|perder a prova da ilha por rir da produção
+desaparecer|Sumiço misterioso|sair do elevador em um andar secreto
+chefinal|Chefe final|ganhar uma barra extra de vida no epílogo
+lenda|Chance de virar lenda|deixar uma história que todo balcão repete
+npc|Energia de NPC|repetir o mesmo conselho na praça central
+ladrao|Ladrão de desenho|furtar uma lua de queijo cenográfica
+viciado|Maratona de desenho|ver mais um episódio até a abertura do jornal
+safado|Malícia de comédia|piscar para a câmera antes da revelação
+multiverso|Confusão de multiverso|encontrar três versões de si num ônibus
+maquinadotempo|Viagem temporal|voltar para impedir um bolo de queimar
+fugadoelenco|Fuga do elenco|trocar o estúdio por um passeio de trem
+# Lâminas e aventura
+forca|Força de personagem|levantar o portão da arena imaginária
+velocidade|Velocidade|cruzar a ponte antes do sino
+precisao|Precisão|cortar uma folha sem tocar a mesa
+destreza|Destreza|costurar a luva sem largar a xícara
+defesa|Defesa de RPG|bloquear o golpe do boneco de treino
+vigor|Vigor|subir a escadaria da torre sem pausa
+furtuna|Tesouro na névoa|encontrar um baú atrás da tapeçaria
+magia|Magia|acender velas sem tocar no fósforo
+encantamento|Encantamento|gravar runas em uma espada de prata
+arqueiro|Pontaria de aventura|acertar o alvo que balança no vento
+escudo|Escudo de equipe|proteger o mapa de uma chuva de confete
+explorador|Exploração|marcar uma nova passagem no mapa
+armadura|Armadura|atravessar a arena com uma cota ruidosa
+feiticeiro|Ofício arcano|decifrar uma receita escrita em runas
+cavaleiro|Cavalaria|chegar à ponte montado num cavalo de madeira
+# Convivência
+fiel|Lealdade de história|guardar a bandeira até o fim da partida
+romantico|Romance de ficção|preparar um encontro sob um letreiro de néon
+amizade|Amizade de aventura|guardar um lugar no trem da meia-noite
+empatia|Empatia|perceber quem ficou sem fala na cena
+diplomacia|Diplomacia|fazer dois reinos concordarem sobre o cardápio
+hospitalidade|Hospitalidade|preparar uma mesa para visitantes surpresa
+bomvizinho|Boa vizinhança|devolver o açúcar com um pedaço de bolo
+ouvinte|Atenção|ouvir o final da história sem mudar de assunto
+apoio|Apoio|segurar a escada enquanto a equipe escala
+parceria|Parceria|encontrar o ritmo do parceiro antes do duelo
+comedia|Comédia|salvar um silêncio com uma piada curta
+cantoria|Cantoria|disputar o palco do karaokê
+elegancia|Elegância|dançar entre as mesas sem perder o passo
+simpatia|Simpatia|conseguir um sorriso do guardião da ponte
+delicadeza|Delicadeza|carregar uma flor de vidro pela estação
+# Talento e ofício
+inteligente|Improviso inteligente|resolver o enigma com o objeto que sobrou
+inteligenciaextra|Lógica|montar o quebra-cabeça sem a caixa
+qi|QI de desenho|calcular a órbita de uma lua de brinquedo
+burro|Atrito cômico|procurar a saída marcada em letras gigantes
+detalhe|Olho para detalhes|notar a peça trocada no relógio
+cozinha|Cozinha|salvar a sopa antes de ferver demais
+costura|Costura|refazer o bolso rasgado da jaqueta
+oficina|Oficina|consertar a bicicleta que só anda para trás
+biblioteca|Pesquisa|achar a página certa num livro sem índice
+ilustracao|Ilustração|desenhar o demônio que apareceu na janela
+poesia|Poesia|escrever uma estrofe num tíquete amassado
+ritmo|Ritmo|manter a batida enquanto a luz pisca
+memoriaviva|Memória de cena|lembrar de uma fala do primeiro ato
+cartografia|Cartografia|mapear corredores que mudam de lugar
+negocio|Negociação|vender uma mesa que o comprador já tem
+# Estilo e cena
+bonito|Charme de passarela|virar a esquina como se houvesse fotógrafos
+feio|Visual de filme B|ganhar aplausos com uma máscara improvisada
+psicopata|Suspense de cinema|entrar numa cena de mistério sob luz vermelha
+chance|Chance de cena|virar a moeda antes de o trem partir
+sorte|Sorte de roteiro|encontrar o bilhete premiado no casaco emprestado
+noite|Energia noturna|ficar acordado até o letreiro apagar
+manha|Energia matinal|chegar antes de o café perfumar a rua
+neon|Brilho de néon|iluminar o beco quando a luz cair
+sombra|Presença nas sombras|aparecer atrás da cortina sem fazer barulho
+vento|Presença no vento|parar no terraço enquanto a capa voa
+tempestade|Presença na tempestade|concluir a dança apesar dos trovões
+pokerface|Cara de pôquer|guardar o segredo ao tirar a carta certa
+cinema|Ritmo de cinema|fazer o intervalo parecer uma cena planejada
+musicaoriginal|Trilha própria|transformar os passos na batida da história
+finalfeliz|Final feliz|chegar com o bolo intacto à cena final
+# Acasos e futuro
+estrelas|Acaso das estrelas|acertar o dia da chuva de meteoros
+profecia|Profecia inventada|ler o futuro num copo de chá
+foguete|Aventura espacial|sair do hangar num foguete de papel
+festa|Energia de festa|montar uma pista com três luzes e um rádio
+silencio|Maestria do silêncio|atravessar a cena sem disputar o microfone
+suspense|Suspense|atrasar a revelação até a porta abrir
+aventura|Apetite por aventura|comprar uma passagem sem olhar o destino
+maratona|Fôlego de maratona|completar todas as fases antes do café
+enigma|Fôlego investigativo|ligar os bilhetes no quadro de cortiça
+fortaleza|Proteção da fortaleza|reforçar o portão com o que sobrou da feira
+eclipse|Presença no eclipse|chegar à praça quando o sol desaparecer
+portais|Exploração de portais|pisar no chão da próxima sala sem mapa
+tesouro|Farol de tesouro|seguir moedas até o fundo do baú
+runas|Leitura de runas|combinar quatro símbolos numa fechadura
+silhueta|Silhueta de lenda|ser reconhecido só pelo recorte do casaco
