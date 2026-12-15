@@ -288,8 +288,9 @@ const notes = Object.freeze({
   kick: "O autor e o bot precisam ser administradores; a remoção exige confirmação.",
   pesquisa: "Confira disponibilidade e links das fontes.",
   rpg: "Crie uma ficha com classe; depois escolha missao.",
-  ytsearch: "Requer YOUTUBE_API_KEY no servidor.",
-  ytinfo: "Requer YOUTUBE_API_KEY no servidor. O ID do exemplo é ilustrativo.",
+  ytsearch: "Usa YOUTUBE_API_KEY ou yt-dlp instalado no servidor.",
+  ytinfo:
+    "Usa YOUTUBE_API_KEY ou yt-dlp instalado no servidor. O ID do exemplo é ilustrativo.",
   playlist: "Requer YOUTUBE_API_KEY no servidor.",
   pedidos:
     "Mostra seus pedidos válidos neste grupo, inclusive convites de guilda recebidos, e oculta identidades indisponíveis.",

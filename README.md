@@ -41,7 +41,31 @@ Se já clonou o projeto, pare o bot com **Ctrl+C**, entre na pasta, rode `git pu
 
 <!-- /coderabbit-ai-generated:v1 -->
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:e05d7678cc99b2c5eafbf32f3669c11755b96e1be79aedd54b1fdc0a05055400 -->
+
+### Busca sem chave no Termux
+
+Para instalar o yt-dlp em um ambiente separado:
+
+```sh
+pkg install python
+python -m venv "$HOME/.local/share/quanxi-ytdlp"
+"$HOME/.local/share/quanxi-ytdlp/bin/pip" install --upgrade yt-dlp
+```
+
+No `.env` do bot, adicione `YT_DLP_PATH=` seguido do caminho completo exibido por `echo "$HOME/.local/share/quanxi-ytdlp/bin/yt-dlp"`. Reinicie o bot. <!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:59f57de0941dd52767280a8b537ad7d0265303657bb097ed314e0ed13c0c0217 -->
+
+A pesquisa usa até três resultados, tem prazo de 25 segundos e depende da disponibilidade do YouTube; alguns vídeos podem exigir conta. Sem chave de API, `!ytinfo` procura o ID entre os resultados públicos e pode não encontrar vídeos não listados. O yt-dlp não é usado para baixar arquivos neste projeto.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
 ## Menus e comandos
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
@@ -149,7 +173,14 @@ A moderação revalida as permissões antes de confirmar ações críticas. Cons
 
 | Variável | Recurso |
 | --- | --- |
-| `YOUTUBE_API_KEY` | API oficial de pesquisa, detalhes e playlists. Comandos de download retornam o link oficial conforme as [regras da API](https://developers.google.com/youtube/terms/developer-policies). |
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:b028930b3f6949c0a80b76d833e5e178312be95272b26a074a2dbfef0e607829 -->
+
+| `YOUTUBE_API_KEY` | API oficial de pesquisa, detalhes e playlists. Sem chave, `!play`, `!ytsearch` e `!ytinfo` usam o yt-dlp instalado; `!playlist` continua exigindo a chave. `!ytmp3` e `!ytmp4` oferecem o link oficial. |
+| `YT_DLP_PATH` | Caminho opcional do executável yt-dlp; se não for definido, o bot procura `yt-dlp` no PATH. A busca não usa cookies nem configurações locais do yt-dlp. |
+
+<!-- /coderabbit-ai-generated:v1 -->
 | `GOOGLE_SEARCH_KEY`, `GOOGLE_SEARCH_CX`, `REDDIT_ACCESS_TOKEN` | Pesquisa Google para contas com acesso à API e pesquisa autenticada no Reddit. |
 | `LIBRETRANSLATE_URL`, `LIBRETRANSLATE_KEY` | Instância confiável do LibreTranslate. O bot chama `POST /translate` com JSON. |
 | `AUTHORIZED_MEDIA_ENDPOINT`, `AUTHORIZED_MEDIA_KEY` | Envia `POST` JSON `{platform, url}` se o comando incluir `autorizado`. O provedor deve validar direitos, acesso e redirecionamentos e devolver PDF, PNG, JPEG, MP3 ou MP4 de até 8 MB com tipo correspondente. |

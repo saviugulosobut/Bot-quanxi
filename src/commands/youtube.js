@@ -106,10 +106,27 @@ module.exports = (reg) => {
       category: "YouTube",
       required: true,
       ...def,
-      run: async (c) =>
-        process.env.YOUTUBE_API_KEY
-          ? def.run(c)
-          : "⚠️ O administrador precisa configurar YOUTUBE_API_KEY.",
+      run: async (c) => {
+        if (process.env.YOUTUBE_API_KEY) return def.run(c);
+        if (def.name === "playlist")
+          return "⚠️ A busca de playlists precisa de YOUTUBE_API_KEY.";
+        const videoId = def.name === "ytinfo" ? idFrom(c.text) : undefined;
+        if (def.name === "ytinfo" && !videoId)
+          return "Informe um link ou ID de vídeo válido.";
+        try {
+          const results = await require("../systems/ytdlp-search").search(
+            c.text,
+            { videoId },
+          );
+          return results.length
+            ? resultWithThumb(c, results.map(summary).join("\n\n"), results[0])
+            : def.name === "ytinfo"
+              ? "Vídeo não encontrado na busca pública."
+              : "Nenhum vídeo encontrado.";
+        } catch (error) {
+          return `⚠️ ${error.message}`;
+        }
+      },
     });
   add({
     name: "ytsearch",
