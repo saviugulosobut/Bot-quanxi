@@ -168,7 +168,7 @@ module.exports = (reg) => {
         return c.language === "en"
           ? "The provider did not return a PNG."
           : "O provedor não retornou um PNG.";
-      const { MessageMedia } = require("whatsapp-web.js");
+      const { MessageMedia } = require("../core/whatsapp-values");
       await c.client.sendMessage(
         c.chatId,
         new MessageMedia(

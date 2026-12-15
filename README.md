@@ -6,39 +6,40 @@
 
 Bot em português para grupos de WhatsApp, inspirado em Quanxi, de *Chainsaw Man*. São 20 menus, nove ilustrações originais, economia e RPG fictícios, jogos, moderação, lembretes, pesquisa e utilidades.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:498f0999e0e5e43b5044744a286185162325e572840c315f69e04a8c0a274e41 -->
+
 ## Instalação e conexão
 
 1. Instale Node.js 24 ou superior, npm e FFmpeg com FFprobe, libwebp e libx264.
-2. Execute `npm ci` e `npx puppeteer browsers install chrome`. Use `CHROME_PATH` se preferir um Chrome compatível já instalado.
-3. Copie `.env.example` para `.env`. Confira `OWNER_NUMBER` no formato internacional, apenas dígitos. `BOT_NUMBER` é opcional e, quando informado, precisa corresponder à conta autenticada. O número canadense do bot no documento tem um dígito a mais; confirme-o antes de preencher.
-4. Execute `npm start` ou `./start.sh`. Abra **WhatsApp → Aparelhos conectados → Conectar aparelho** e escaneie o QR do terminal. Guarde `data/` em um local privado e persistente; ela contém a autenticação e o banco.
-5. Para usar a arte da Quanxi como foto do bot, envie `!setprofile arte` em conversa privada a partir da conta do dono e depois `!confirmar`. Use `!setname` e `!setbio` para configurar o perfil.
+2. Execute `npm ci` e copie `.env.example` para `.env` se ainda não existir.
+3. Em `.env`, configure `OWNER_NUMBER` e `BOT_NUMBER` com código do país e DDD, só dígitos. `BOT_NUMBER` é o número da conta que será vinculada.
+4. Execute `npm start`. No WhatsApp dessa conta, abra **Aparelhos conectados → Conectar aparelho → Conectar com número de telefone** e digite o código exibido no terminal. Não compartilhe o código.
+5. Após a mensagem de conexão, teste `!menu` em uma conversa de teste.
 
-A biblioteca `whatsapp-web.js` usa o WhatsApp Web, não é uma API oficial da Meta e pode ser afetada por alterações do serviço. Use primeiro uma conta e um grupo de teste. Execute uma única instância por `DATA_DIR`. Só use `CHROME_NO_SANDBOX=true` em um ambiente isolado onde o sandbox do Chrome estiver indisponível.
-
-<!-- coderabbit-ai-generated:v1 -->
-
-<!-- coderabbit-ai-generated-section:v1:c4e2c31c5c520fcc753dae1bbeb4def7359bf8d8562571b1b282c93338a7383c -->
+O Baileys conecta sem navegador e usa um protocolo não oficial. Uma sessão antiga do Chromium exige novo pareamento. O banco `data/quanxi.sqlite` continua no mesmo lugar, e a nova sessão usa `data/whatsapp-session/`. Guarde `data/` em um local privado e use uma instância por `DATA_DIR`.
 
 ## Termux no Android
 
-O Termux oferece Chromium pelo repositório X11. Esta instalação ainda não foi validada em um aparelho Android; a disponibilidade do pacote e o funcionamento do WhatsApp Web podem variar conforme o aparelho e a versão. Use o Termux atualizado pelo [F-Droid ou GitHub oficial](https://github.com/termux/termux-app#installation).
+Instale o [Termux oficial](https://github.com/termux/termux-app#installation). Para instalação nova:
 
 ```sh
-pkg update && pkg upgrade
-pkg install git nodejs ffmpeg nano x11-repo
-pkg install chromium
+pkg update
+pkg install git nodejs ffmpeg nano
 git clone https://github.com/saviugulosobut/Bot-quanxi.git
 cd Bot-quanxi
-node --version
-PUPPETEER_SKIP_DOWNLOAD=true npm ci
+npm ci
 cp .env.example .env
 nano .env
 ```
 
-É necessário Node.js 24 ou superior. No arquivo `.env`, ajuste `OWNER_NUMBER` com o número do dono no formato internacional, sem `+`, e defina `CHROME_PATH` com o resultado de `command -v chromium-browser`. Salve o arquivo e execute `npm start`. No WhatsApp da conta que será conectada, abra **Aparelhos conectados** e escaneie o QR exibido no terminal; se o WhatsApp estiver no mesmo aparelho, exiba o terminal em outra tela para escanear. Para ver o caminho do navegador, execute `command -v chromium-browser` em outra sessão do Termux.
+Se já clonou o projeto, pare o bot com **Ctrl+C**, entre na pasta, rode `git pull --ff-only` e `npm ci`. Edite o `.env` existente com `nano .env` e preencha `BOT_NUMBER`. Depois, use `npm start` e digite o código no WhatsApp do mesmo celular. As variáveis `CHROME_PATH` e `CHROME_NO_SANDBOX` deixaram de ser usadas. Não apague `data/`.
 
-O pacote do Chromium para Termux [documenta limitações do sandbox](https://github.com/termux/termux-packages/blob/master/x11-packages/chromium/build.sh). Caso o navegador não inicie, registre a mensagem de erro sem compartilhar `.env`, códigos ou dados de `data/`; não ative `CHROME_NO_SANDBOX` automaticamente. Os arquivos de sessão e banco em `data/` devem permanecer privados.
+<!-- coderabbit-ai-generated:v1 -->
+<!-- coderabbit-ai-generated-section:v1:c4e2c31c5c520fcc753dae1bbeb4def7359bf8d8562571b1b282c93338a7383c -->
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Menus e comandos
 
@@ -206,7 +207,16 @@ As pesquisas limitam as respostas a 2 MB e não seguem redirecionamentos; se uma
 
 <!-- coderabbit-ai-generated-section:v1:55bdff123f0fa29290d3a17654a6fc06a48f2db7dec5267ade78c2916a974f1b -->
 
-- A conversão de quadros de figurinhas animadas usa uma thread separada. Downloads de mídia têm limite de 8 MB e prazo de 45 segundos; ao expirar, a conexão é reiniciada para liberar uma leitura presa. A biblioteca do WhatsApp pode carregar o blob no navegador antes da leitura limitada, portanto esse limite não garante um teto de memória do Chrome. Na parada, tarefas ainda na fila não são iniciadas; se comandos já iniciados ou backups demorarem mais de cinco segundos, o fechamento do banco é adiado até terminarem. A formatação de JavaScript e CSS também usa uma thread separada: uma tarefa ativa, até quatro em espera e prazo de cinco segundos por tarefa.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:ccf6209e5234283bc9559d36bb378439afdfa30ad3fb6bbd03af5651c1478266 -->
+
+- A conversão de quadros de figurinhas animadas usa uma thread separada. Downloads de mídia são lidos como fluxo e têm limite de 8 MB e prazo de 45 segundos. Ao expirar, a conexão é reiniciada para liberar uma leitura presa. Na parada, tarefas ainda na fila não são iniciadas; se comandos já iniciados ou backups demorarem mais de cinco segundos, o fechamento do banco é adiado até terminarem. A formatação de JavaScript e CSS também usa uma thread separada: uma tarefa ativa, até quatro em espera e prazo de cinco segundos por tarefa.
+
+<!-- coderabbit-ai-generated-section:v1:d31eba0c15d5345cb2cb80714d459a4d47e1f11f37fda66c0a3aa2589b3159b2 -->
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 

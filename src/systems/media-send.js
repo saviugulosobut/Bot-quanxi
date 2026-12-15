@@ -1,6 +1,6 @@
 "use strict";
 
-// whatsapp-web.js cannot cancel an in-flight send. A timed-out call retains
+// The WhatsApp transport cannot cancel an in-flight send. A timed-out call retains
 // its slot until it actually settles, preventing an unbounded backlog.
 const clients = new WeakMap();
 const MAX_IN_FLIGHT = 2;

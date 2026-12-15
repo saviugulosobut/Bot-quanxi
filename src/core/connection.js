@@ -58,7 +58,7 @@ function createConnection({
       if (browserOpen(browser)) {
         onError(
           new Error(
-            "O navegador anterior ainda está ativo; nova conexão adiada.",
+            "A conexão anterior ainda está ativa; nova tentativa adiada.",
           ),
         );
         return false;
@@ -126,13 +126,13 @@ function createConnection({
     client.on("auth_failure", () =>
       schedule(client, new Error("Falha na autenticação.")),
     );
-    client.on("qr", () => timers.clearTimeout(watchdog));
+    client.on("pairing", () => timers.clearTimeout(watchdog));
     client.on("ready", () => timers.clearTimeout(watchdog));
     watchdog = timers.setTimeout(
       () =>
         schedule(
           client,
-          new Error("WhatsApp Web não gerou QR nem conectou dentro do prazo."),
+          new Error("O WhatsApp não enviou o código nem conectou dentro do prazo."),
         ),
       deadline,
     );
@@ -175,7 +175,7 @@ function createConnection({
         const result = await drain(disconnect(current), stopWaitMs);
         if (!result.settled || !result.value) {
           initialization?.controller.abort();
-          onError(new Error("Encerramento do navegador não confirmado."));
+          onError(new Error("Encerramento da conexão não confirmado."));
         }
       }
     },

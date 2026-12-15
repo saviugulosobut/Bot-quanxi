@@ -53,7 +53,7 @@ test(
         0,
         `child exited ${result.signal || result.code}: ${output}`,
       );
-      assert.match(output, /SYNTHETIC_QR/);
+      assert.match(output, /SYNTHETIC_CODE/);
       assert.match(output, /SYNTHETIC_DISCONNECT/);
       assert.match(output, /SYNTHETIC_DESTROY_1/);
       assert.match(output, /SYNTHETIC_RECONNECTED/);

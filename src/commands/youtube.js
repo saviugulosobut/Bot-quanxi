@@ -1,6 +1,6 @@
 "use strict";
 const { json, request } = require("../systems/http");
-const { MessageMedia } = require("whatsapp-web.js");
+const { MessageMedia } = require("../core/whatsapp-values");
 const { clipText } = require("../core/external-format");
 const validVideoId = (id) => typeof id === "string" && /^[\w-]{11}$/.test(id);
 const idFrom = (input) => {

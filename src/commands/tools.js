@@ -2,7 +2,7 @@
 const crypto = require("node:crypto");
 const { calculate } = require("../systems/calculator");
 const QRCode = require("qrcode");
-const { MessageMedia } = require("whatsapp-web.js");
+const { MessageMedia } = require("../core/whatsapp-values");
 module.exports = (reg) => {
   const add = (d) => reg.add({ ...d, category: "Ferramentas" });
   add({

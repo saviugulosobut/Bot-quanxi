@@ -1,5 +1,5 @@
 "use strict";
-const { MessageMedia } = require("whatsapp-web.js");
+const { MessageMedia } = require("../core/whatsapp-values");
 const { stickerToPng, quotedMedia } = require("../systems/media");
 const { mediaDuration } = require("../systems/duration");
 module.exports = (reg) => {

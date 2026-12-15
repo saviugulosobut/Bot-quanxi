@@ -1,7 +1,7 @@
 "use strict";
 const { randomInt } = require("node:crypto");
 const { Resvg } = require("@resvg/resvg-js");
-const { MessageMedia } = require("whatsapp-web.js");
+const { MessageMedia } = require("../core/whatsapp-values");
 const {
   convert,
   stickerConvert,

@@ -1,5 +1,5 @@
 "use strict";
-const { Poll } = require("whatsapp-web.js");
+const { Poll } = require("../core/whatsapp-values");
 const crypto = require("node:crypto");
 const { booleanResult } = require("../core/whatsapp-result");
 const { singleMentionError } = require("../core/single-mention");

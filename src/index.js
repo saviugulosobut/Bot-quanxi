@@ -2,8 +2,7 @@
 require("dotenv").config({ quiet: true });
 const fs = require("node:fs");
 const path = require("node:path");
-const { Client } = require("whatsapp-web.js");
-const qr = require("qrcode-terminal");
+const { WhatsAppClient } = require("./core/whatsapp-client");
 const { Store } = require("./database/store");
 const { applyRestore, queueRestore } = require("./database/recovery");
 const { buildRegistry } = require("./core/build-registry");
@@ -14,7 +13,6 @@ const { drain } = require("./core/drain");
 const { createInFlight } = require("./core/in-flight");
 const { createLogger } = require("./core/logger");
 const { createGroupNotifications } = require("./core/group-notifications");
-const { ChromeLocalAuth } = require("./core/whatsapp-auth");
 const { asset } = require("./systems/media");
 const { startDelivery } = require("./systems/reminders");
 const groupMessages = require("./systems/group-messages");
@@ -23,7 +21,7 @@ const { startSettlement } = require("./systems/market");
 async function main() {
   process.umask(0o077);
   const root = path.resolve(process.env.DATA_DIR || "./data");
-  const auth = path.join(root, "auth"),
+  const auth = path.join(root, "whatsapp-session"),
     database = path.join(root, "quanxi.sqlite");
   fs.mkdirSync(auth, { recursive: true, mode: 0o700 });
   const backupDir = path.join(root, "backups"),
@@ -51,18 +49,7 @@ async function main() {
   const processing = createInFlight();
   const connection = createConnection({
     makeClient(signal) {
-      const puppeteer = { headless: true, args: [], signal };
-      if (process.env.CHROME_PATH)
-        puppeteer.executablePath = process.env.CHROME_PATH;
-      if (process.env.CHROME_NO_SANDBOX === "true")
-        puppeteer.args.push("--no-sandbox", "--disable-setuid-sandbox");
-      return new Client({
-        authStrategy: new ChromeLocalAuth({ dataPath: auth }),
-        puppeteer,
-        authTimeoutMs: 65000,
-        webVersionCache: { type: "none" },
-        userAgent: false,
-      });
+      return new WhatsAppClient({ authPath: auth, phone: botDigits, signal });
     },
     onError(error) {
       logger.error(
@@ -80,11 +67,15 @@ async function main() {
         return deliveryShutdown;
       };
       client.on("disconnected", () => clearDelivery()?.catch(() => {}));
-      client.on("qr", (code) => {
-        if (active()) {
-          console.log("⚔️ Escaneie o QR Code no WhatsApp:");
-          qr.generate(code, { small: true });
-        }
+      client.on("fatal", (reason) => {
+        if (!active()) return;
+        logger.error(reason);
+        setImmediate(() => {
+          if (active()) void stop(1);
+        });
+      });
+      client.on("pairing", (code) => {
+        if (active()) console.log("⚔️ Código de pareamento: " + code);
       });
       client.on("ready", async () => {
         if (installed || !active()) return;
@@ -104,6 +95,7 @@ async function main() {
             throw new Error("A sessão não corresponde a BOT_NUMBER.");
           store.protect(botId);
           store.protect(raw);
+          if (client.info?.lid) store.protect(client.info.lid);
           await clearDelivery();
           if (!active()) return;
           const stopReminders = startDelivery(store, client, logger, {

@@ -1,6 +1,6 @@
 "use strict";
 const figlet = require("figlet");
-const { MessageMedia } = require("whatsapp-web.js");
+const { MessageMedia } = require("../core/whatsapp-values");
 const { convert, quotedMedia } = require("../systems/media");
 const { request } = require("../systems/http");
 const { createWorkQueue } = require("../core/work-queue");

@@ -21,12 +21,16 @@ module.exports = function (reg) {
           ? `「 ⚔️ QUANXI BOT 」\nThe First Devil Hunter.\n━━━━━━━━━━━━━━━━━━\n${lines.join("\n")}\n\n${c.prefix}menucompleto — all commands\nCommand names and some descriptions remain in Portuguese.\n\n“Strength does not need to be loud.”`
           : `「 ⚔️ QUANXI BOT 」\nThe First Devil Hunter.\n━━━━━━━━━━━━━━━━━━\n${lines.join("\n")}\n\n${c.prefix}menucompleto — todos os comandos\n\n“A força não precisa fazer barulho.”`;
       if (c.client) {
-        await c.client.sendMessage(
-          c.chatId,
-          require("../systems/media").asset("menu"),
-          { caption: content },
-        );
-        return;
+        try {
+          await c.client.sendMessage(
+            c.chatId,
+            require("../systems/media").asset("menu"),
+            { caption: content, mediaUploadTimeoutMs: 2000 },
+          );
+          return;
+        } catch {
+          /* An unavailable upload does not hide the menu. */
+        }
       }
       return content;
     },

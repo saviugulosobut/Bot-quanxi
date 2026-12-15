@@ -4,8 +4,7 @@ const { createRequire } = require("node:module");
 const { EventEmitter } = require("node:events");
 const assert = require("node:assert/strict");
 const fromRepo = createRequire(process.env.QUANXI_TEST_PACKAGE);
-const whatsapp = fromRepo("whatsapp-web.js");
-fromRepo("qrcode-terminal").generate = () => console.log("SYNTHETIC_QR");
+const whatsapp = fromRepo("./src/core/whatsapp-client");
 
 const host = "17777777777@c.us";
 const guest = "16666666666@c.us";
@@ -28,7 +27,7 @@ class SyntheticClient extends EventEmitter {
     this.sequence = 0;
   }
   async initialize() {
-    this.emit("qr", "synthetic");
+    this.emit("pairing", "SYNTHETIC_CODE");
     setImmediate(
       () =>
         void this.exercise().catch((error) => {
@@ -95,4 +94,4 @@ class SyntheticClient extends EventEmitter {
     process.kill(process.pid, "SIGTERM");
   }
 }
-whatsapp.Client = SyntheticClient;
+whatsapp.WhatsAppClient = SyntheticClient;

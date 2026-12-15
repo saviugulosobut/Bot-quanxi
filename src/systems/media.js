@@ -3,7 +3,7 @@ const { spawn } = require("node:child_process");
 const path = require("node:path");
 const { Readable } = require("node:stream");
 const { createFrameSource } = require("./frame-source");
-const { MessageMedia } = require("whatsapp-web.js");
+const { MessageMedia } = require("../core/whatsapp-values");
 const MAX_INPUT = 8 * 1024 * 1024;
 function convert(
   buffer,
@@ -215,10 +215,16 @@ function textSvg(text, animated = false) {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" rx="52" fill="${animated ? "#322034" : "#1b131d"}"/><circle cx="256" cy="256" r="223" fill="none" stroke="#a74054" stroke-width="10"/><text x="256" y="${255 - (rows.length - 1) * 28}" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" fill="#fff" font-size="40">${rows.map((s, i) => `<tspan x="256" dy="${i ? 56 : 0}">${esc(s)}</tspan>`).join("")}</text></svg>`,
   );
 }
+const assets = new Map();
 function asset(name) {
-  return MessageMedia.fromFilePath(
-    path.join(__dirname, "../../assets/quanxi", name + ".png"),
-  );
+  if (!assets.has(name))
+    assets.set(
+      name,
+      MessageMedia.fromFilePath(
+        path.join(__dirname, "../../assets/quanxi", name + ".png"),
+      ),
+    );
+  return assets.get(name);
 }
 module.exports = {
   convert,

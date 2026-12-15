@@ -1,5 +1,5 @@
 'use strict';
-const { MessageMedia } = require('whatsapp-web.js');
+const { MessageMedia } = require("../core/whatsapp-values");
 const { request } = require('../systems/http');
 const { idFrom } = require('./youtube');
 const { mediaDuration } = require('../systems/duration');

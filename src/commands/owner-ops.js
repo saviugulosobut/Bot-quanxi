@@ -1,7 +1,7 @@
 "use strict";
 const fs = require("node:fs/promises");
 const path = require("node:path");
-const { MessageMedia } = require("whatsapp-web.js");
+const { MessageMedia } = require("../core/whatsapp-values");
 const { quotedMedia, asset } = require("../systems/media");
 const { json } = require("../systems/http");
 const { version } = require("../../package.json");

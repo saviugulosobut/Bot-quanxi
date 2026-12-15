@@ -29,14 +29,27 @@ test("menus longos enviam arte e páginas; falha na imagem preserva texto", asyn
   const reg = buildRegistry(),
     images = [],
     replies = [];
+  const order = [];
   const c = {
     prefix: "!",
     chatId: "g",
-    client: { sendMessage: async (...args) => images.push(args) },
-    message: { reply: async (text) => replies.push(text) },
+    client: {
+      sendMessage: async (...args) => {
+        order.push("art");
+        images.push(args);
+      },
+    },
+    message: {
+      reply: async (text) => {
+        order.push("text");
+        replies.push(text);
+      },
+    },
   };
   assert.equal(await reg.get("menujogos").run(c), undefined);
   assert.equal(images.length, 1);
+  assert.equal(order[0], "art");
+  assert.equal(images[0][2].mediaUploadTimeoutMs, 2000);
   assert.ok(replies.length >= 2);
   assert.ok(replies.every((text) => text.length < 3500));
   assert.ok(

@@ -342,7 +342,10 @@ function buildRegistry() {
               ? content
               : `「 ⚔️ ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}`;
           try {
-            await c.client.sendMessage(c.chatId, asset(art), { caption });
+            await c.client.sendMessage(c.chatId, asset(art), {
+              caption,
+              mediaUploadTimeoutMs: 2000,
+            });
             if (caption === content) return;
           } catch {
             /* The text menu remains available if the image fails. */
