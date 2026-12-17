@@ -52,6 +52,7 @@ const short = {
   tagall: "acorda todo mundo", antilink: "sem propaganda", antiflood: "sem flood",
   welcome: "recebe os novatos", goodbye: "se despede por ti",
   ping: "vê se tô viva", quanxi: "uma foto minha, de nada", gn: "boa noite",
+  ia: "fala comigo (ou só escreve: quanxi ...)",
   avisoentrada: "me apresenta pro grupo",
   roast: "eu te humilho", azar: "hoje não é teu dia", morte: "como tu vai rodar",
   amor: "como anda o coração", alma: "vejo tua alma", ficha: "puxa a ficha",
@@ -62,7 +63,7 @@ const short = {
 function line(registry, command, prefix) {
   const usage = command.usage ? " " + command.usage : "";
   let text = short[command.name] || command.description;
-  text = text.split(/;|\(|\.(?=\s|$)/)[0].trim();
+  text = short[command.name] ? text : text.split(/;|\(|\.(?=\s|$)/)[0].trim();
   if (text.length > 58) text = text.slice(0, 55).replace(/\s+\S*$/, "") + "…";
   const tags = [
     command.vip && "VIP", command.private && "conversa privada",

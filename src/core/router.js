@@ -109,7 +109,12 @@ function createRouter({
         ? "en"
         : "pt";
     const english = language === "en";
-    const body = message.body.trim();
+    let body = message.body.trim();
+    // "quanxi, ..." ou "quanxi bot ..." é uma pergunta para ela, sem prefixo.
+    if (!body.startsWith(prefix)) {
+      const call = /^quanxi(?:\s+bot)?(?=$|[\s,:!?.])[\s,:!?.]*([\s\S]*)$/i.exec(body);
+      if (call) body = prefix + "ia" + (call[1] ? " " + call[1] : "");
+    }
     if (!body.startsWith(prefix) || body.length > 4000) return;
     const parsed = /^(\S+)(?:\s+([\s\S]+))?$/.exec(
       body.slice(prefix.length).trim(),

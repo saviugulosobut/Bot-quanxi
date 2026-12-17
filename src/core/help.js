@@ -1,5 +1,6 @@
 "use strict";
 const examples = Object.freeze({
+  ia: "qual a capital do Japão?",
   categoria: "Jogos",
   buscarcmd: "YouTube",
   ajuda: "saldo",

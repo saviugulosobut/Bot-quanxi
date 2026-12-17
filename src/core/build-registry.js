@@ -57,6 +57,7 @@ const modules = [
   "owner-ops",
   "image-tools",
   "quanxi-extras",
+  "quanxi-chat",
 ];
 const menuInfo = {
   menufig: ["Figurinhas", "figurinhas", ["figmenu", "figurinha"]],
@@ -248,6 +249,7 @@ function buildRegistry() {
             "fechartorneio",
           ],
           menudiv: [
+            "ia",
             "quanxi",
             "gn",
             "historia",
