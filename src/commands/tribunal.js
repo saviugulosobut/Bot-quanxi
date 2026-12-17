@@ -3,6 +3,8 @@ const { rethrowUnexpected } = require("../core/rule-error");
 const { reply, rethrowReply } = require("../core/reply");
 const tribunal = require("../systems/tribunal");
 const { publicGroupMembers } = require("../core/privacy");
+const aiTribunal = require("./ai-tribunal");
+const conversa = require("./conversa");
 module.exports = (reg) => {
   const add = (d) => reg.add({ category: "Jogos", permission: "grupo", ...d });
   const wrap = (fn) => async (c) => {
@@ -38,8 +40,12 @@ module.exports = (reg) => {
   }
   add({
     name: "tribunal",
-    description: "Abre tribunal fictício para 3 a 12 pessoas",
+    usage: "[crime @pessoa]",
+    example: "roubou o último pedaço de pizza @pessoa",
+    description:
+      "Com crime e @pessoa, a juíza de IA julga; sem argumentos, abre o tribunal fictício de 3 a 12 pessoas",
     run: wrap(async (c) => {
+      if (c.args?.length) return aiTribunal.openCase(c);
       tribunal.open(c.store, c.chatId, c.actor);
       return `⚖️ Tribunal fictício aberto. Entre com ${c.prefix}entrartribunal; quem abriu inicia com ${c.prefix}iniciartribunal. A sessão expira após 20 minutos sem atividade.`;
     }),
@@ -127,4 +133,6 @@ module.exports = (reg) => {
         : "🌙 Tribunal encerrado sem decisão.";
     }),
   });
+  aiTribunal(reg);
+  conversa(reg);
 };
