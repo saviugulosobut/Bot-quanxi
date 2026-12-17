@@ -7,6 +7,7 @@ const { Store } = require("./database/store");
 const { applyRestore, queueRestore } = require("./database/recovery");
 const { buildRegistry } = require("./core/build-registry");
 const { createRouter, phoneId } = require("./core/router");
+const { createConversation } = require("./core/conversation");
 const { createModeration } = require("./core/moderation");
 const { createConnection } = require("./core/connection");
 const { drain } = require("./core/drain");
@@ -125,6 +126,16 @@ async function main() {
             logger,
             isActive: active,
           });
+          const talk = createConversation({
+            client,
+            store,
+            registry,
+            ownerId,
+            botId,
+            botRawId: raw,
+            logger,
+            isActive: active,
+          });
           const moderate = createModeration({
             client,
             store,
@@ -135,7 +146,9 @@ async function main() {
           client.on("message", (m) =>
             processing
               .run(async () => {
-                if (active() && !(await moderate(m))) await route(m);
+                if (!active() || (await moderate(m))) return;
+                // Comandos sem prefixo e conversa com a Quanxi passam antes do roteador.
+                if (!(await talk(m))) await route(m);
               })
               .catch((e) =>
                 logger.error("Falha ao processar mensagem: " + e.name),
