@@ -1,8 +1,8 @@
 "use strict";
 
 const SETTINGS = Object.freeze({
-  group_join: ["welcome", "⚔️ Bem-vindo(a) ao grupo."],
-  group_leave: ["goodbye", "⚔️ Até a próxima."],
+  group_join: ["welcome", "⚔️ Chegou gente nova.\nSe comporta e não dá em cima das minhas garotas."],
+  group_leave: ["goodbye", "🥀 Menos um.\nEu já vi muita gente ir embora."],
 });
 const RETENTION = 120000,
   LIMIT = 5000;

@@ -335,7 +335,7 @@ function buildRegistry() {
             `Choose your next action from ${categoryLabel(category, "en").toLowerCase()}.`
           : tips[name] ||
             `Abra o arquivo de ${category.toLowerCase()} e escolha sua próxima ação.`;
-        const content = `「 ⚔️ ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}\n${english ? "Some descriptions and replies remain in Portuguese.\n" : ""}━━━━━━━━━━━━━━━━━━\n${[...blocks].map(([title, rows]) => title + "\n" + rows.join("\n")).join("\n\n")}\n━━━━━━━━━━━━━━━━━━\n${english ? "Tip" : "Dica"}: ${c.prefix}ajuda ${selected[0]?.name || "menu"}\n${english ? "_The fog waits._" : "_A névoa espera._"}`;
+        const content = `「 ⚔️ ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}\n${english ? "Some descriptions and replies remain in Portuguese.\n" : ""}━━━━━━━━━━━━━━━━━━\n${[...blocks].map(([title, rows]) => title + "\n" + rows.join("\n")).join("\n\n")}\n━━━━━━━━━━━━━━━━━━\n${english ? "Tip" : "Dica"}: ${c.prefix}ajuda ${selected[0]?.name || "menu"}\n${english ? "_The fog waits._" : "_🏹 Escolhe logo. Eu não repito._"}`;
         if (art && c.client) {
           const caption =
             content.length <= 1024

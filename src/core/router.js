@@ -179,7 +179,7 @@ function createRouter({
       await message.reply(
         english
           ? "⚔️ The bot is under maintenance."
-          : "⚔️ O bot está em manutenção.",
+          : "🌙 Tô afiando a espada. Volta depois.",
       );
       return;
     }
@@ -191,6 +191,8 @@ function createRouter({
       (response ? { name, run: async () => response } : null);
     if (!cmd) {
       const suggestions = registry.suggest(name);
+      // Em grupo, só responde quando parece erro de digitação de um comando real.
+      if (group && !suggestions.length) return;
       await message.reply(
         english
           ? `⚠️ COMMAND NOT FOUND\n${suggestions.length ? `Perhaps: ${suggestions.map((x) => prefix + x).join(", ")}\n` : ""}Use ${prefix}menu.`
@@ -226,7 +228,7 @@ function createRouter({
       await message.reply(
         english
           ? "⚠️ Only the bot owner can use this command."
-          : "⚠️ Comando exclusivo do proprietário.",
+          : "⚔️ Tira a mão, esse é só do meu proprietário.",
       );
       return;
     }
@@ -234,7 +236,7 @@ function createRouter({
       await message.reply(
         english
           ? "⚠️ Only the primary owner can use this command."
-          : "⚠️ Comando exclusivo do dono principal.",
+          : "⚔️ Só meu dono principal encosta nesse.",
       );
       return;
     }
@@ -242,7 +244,7 @@ function createRouter({
       await message.reply(
         english
           ? "💎 This command requires VIP status."
-          : "💎 Este comando exige VIP.",
+          : "💎 Esse é VIP. Volta quando for alguém.",
       );
       return;
     }
@@ -270,7 +272,7 @@ function createRouter({
         await message.reply(
           english
             ? "⚠️ Only group administrators can use this command."
-            : "⚠️ Apenas administradores do grupo podem usar este comando.",
+            : "🛡️ Boa tentativa. Isso é só pros administradores.",
         );
         return;
       }
@@ -304,7 +306,7 @@ function createRouter({
         await message.reply(
           english
             ? "⚠️ The bot must be a group administrator."
-            : "⚠️ O bot precisa ser administrador do grupo.",
+            : "🛡️ Me dá adm primeiro, aí eu resolvo.",
         );
         return;
       }

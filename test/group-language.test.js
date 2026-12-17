@@ -85,9 +85,10 @@ test("idioma de menus e avisos é isolado por grupo e limitado a administradores
     (await send("1@g.us", "2@c.us", "?leiloar")).replies[0],
     /Missing arguments/,
   );
-  assert.match(
-    (await send("1@g.us", "2@c.us", "?unknowncommand")).replies[0],
-    /COMMAND NOT FOUND/,
+  // Sem sugestão de comando parecido, o bot fica quieto no grupo.
+  assert.deepEqual(
+    (await send("1@g.us", "2@c.us", "?unknowncommand")).replies,
+    [],
   );
   assert.match(
     (await send("1@g.us", "2@c.us", "?configgrupo idioma pt")).replies[0],

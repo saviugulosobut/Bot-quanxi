@@ -14,9 +14,11 @@ class WhatsAppClient extends EventEmitter {
     authPath,
     phone,
     signal,
+    pace = null,
     load = () => import("@whiskeysockets/baileys"),
   }) {
     super();
+    this.pace = pace;
     Object.assign(this, { authPath, phone, signal, load });
     this.groups = new Map();
     this.closed = false;
@@ -67,6 +69,16 @@ class WhatsAppClient extends EventEmitter {
             this.emit(
               "fatal",
               "Sessão desvinculada. Renomeie a pasta data/whatsapp-session e inicie de novo.",
+            );
+          else if (status === 403)
+            this.emit(
+              "fatal",
+              "O WhatsApp recusou esta conta (403), pode ser ban. O bot parou e não vai ficar tentando de novo.",
+            );
+          else if (status === 440)
+            this.emit(
+              "fatal",
+              "Outra conexão assumiu esta sessão (440). Feche a outra instância do bot antes de iniciar.",
             );
           else this.emit("disconnected", status || "socket fechado");
           return;
@@ -214,6 +226,10 @@ class WhatsAppClient extends EventEmitter {
         mentions,
       };
     } else content = { text: value, mentions, linkPreview: null };
+    if (this.pace) {
+      await this.pace(this.sock, remote(id));
+      if (this.closed || !this.connected) throw Error("WhatsApp desconectado.");
+    }
     return this.sock.sendMessage(remote(id), content, {
       quoted,
       mediaUploadTimeoutMs: options.mediaUploadTimeoutMs,

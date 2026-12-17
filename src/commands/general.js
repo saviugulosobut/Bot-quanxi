@@ -10,16 +10,31 @@ module.exports = function (reg) {
     category: "Geral",
     description: "Mostra as categorias",
     run: async (c) => {
+      const icons = {
+        menufig: "🖼️", menuyt: "🎧", menupesquisa: "🔎", menuadmin: "🛡️",
+        menugrupo: "👥", menuamor: "🥀", menujogos: "🎲", menudiv: "🎭",
+        menueco: "💰", menurpg: "🗡️", menuzoeira: "🤡", menumedidores: "📊",
+        menuutil: "🧰", menudown: "📥", menunet: "🌐", menuvip: "💎",
+        menuferr: "🔧", menutexto: "✒️", menudono: "👑", menuoutros: "🌙",
+      };
       const lines = Object.entries(
         require("../core/build-registry").menuInfo,
       ).map(
         ([n, [label]]) =>
-          `${c.prefix}${n} — ${categoryLabel(label, c.language)}`,
+          `┃ ${icons[n] || "⚔️"} ${c.prefix}${n} — ${categoryLabel(label, c.language)}`,
       );
-      const content =
-        c.language === "en"
-          ? `「 ⚔️ QUANXI BOT 」\nThe First Devil Hunter.\n━━━━━━━━━━━━━━━━━━\n${lines.join("\n")}\n\n${c.prefix}menucompleto — all commands\nCommand names and some descriptions remain in Portuguese.\n\n“Strength does not need to be loud.”`
-          : `「 ⚔️ QUANXI BOT 」\nThe First Devil Hunter.\n━━━━━━━━━━━━━━━━━━\n${lines.join("\n")}\n\n${c.prefix}menucompleto — todos os comandos\n\n“A força não precisa fazer barulho.”`;
+      const en = c.language === "en";
+      const openers = en
+        ? ["You called. Make it worth my time.", "Four eyes on me and you still need a menu?", "I was having a good nap. Choose."]
+        : ["Me chamou? Espero que valha a pena.", "Fala logo, minhas garotas tão me esperando.", "Eu tava cochilando. Escolhe aí.", "De novo você. Tá, o que vai ser?"];
+      const content = `╭━━〔 ⚔️ *QUANXI BOT* 〕━━╮
+┃ _${openers[crypto.randomInt(openers.length)]}_
+┣━━━━━━━━━━━━━━━
+${lines.join("\n")}
+┣━━━━━━━━━━━━━━━
+┃ 📜 ${c.prefix}menucompleto — ${en ? "all commands" : "todos os comandos"}
+┃ ❓ ${c.prefix}ajuda saldo — ${en ? "how a command works" : "como usar um comando"}
+╰━━〔 🏹 _${en ? "First Devil Hunter" : "A primeira caçadora"}_ 〕━━╯${en ? "\nCommand names and some descriptions remain in Portuguese." : ""}`;
       if (c.client) {
         try {
           await c.client.sendMessage(
@@ -178,9 +193,9 @@ module.exports = function (reg) {
             "⚔️ Connection active. Go on.",
           ]
         : [
-            "⚔️ Estou aqui. A lâmina continua afiada.",
-            "⚔️ Presente. O silêncio também responde.",
-            "⚔️ Conexão ativa. Pode continuar.",
+            "⚔️ Tô viva. Infelizmente pros demônios.",
+            "⚔️ Que foi? Achou que eu tinha morrido?",
+            "⚔️ Online. Fala rápido que eu quero voltar a dormir.",
           ])[crypto.randomInt(3)],
   });
   add({
@@ -199,8 +214,8 @@ module.exports = function (reg) {
     description: "Informações do bot",
     run: async (c) =>
       c.language === "en"
-        ? "⚔️ QUANXI BOT — modular WhatsApp assistant. The session is linked by QR code."
-        : "⚔️ QUANXI BOT — assistente modular para WhatsApp. A sessão é vinculada por QR Code.",
+        ? "⚔️ QUANXI BOT — modular WhatsApp assistant. The session is linked by pairing code."
+        : "⚔️ QUANXI BOT — assistente modular para WhatsApp. A sessão é vinculada por código de pareamento.",
   });
   add({
     name: "uuid",

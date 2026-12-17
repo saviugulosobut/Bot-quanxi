@@ -3,6 +3,7 @@ require("dotenv").config({ quiet: true });
 const fs = require("node:fs");
 const path = require("node:path");
 const { WhatsAppClient } = require("./core/whatsapp-client");
+const { createPace } = require("./core/send-pace");
 const { Store } = require("./database/store");
 const { applyRestore, queueRestore } = require("./database/recovery");
 const { buildRegistry } = require("./core/build-registry");
@@ -49,7 +50,12 @@ async function main() {
   const processing = createInFlight();
   const connection = createConnection({
     makeClient(signal) {
-      return new WhatsAppClient({ authPath: auth, phone: botDigits, signal });
+      return new WhatsAppClient({
+        authPath: auth,
+        phone: botDigits,
+        signal,
+        pace: createPace(),
+      });
     },
     onError(error) {
       logger.error(

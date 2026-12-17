@@ -4,7 +4,7 @@
 
 # QUANXI BOT
 
-Bot em português para grupos de WhatsApp, inspirado em Quanxi, de *Chainsaw Man*. São 20 menus, nove ilustrações originais, economia e RPG fictícios, jogos, moderação, lembretes, pesquisa e utilidades.
+Bot em português para grupos de WhatsApp, inspirado em Quanxi, de *Chainsaw Man*. São 20 menus, artes da Quanxi, economia e RPG fictícios, jogos, moderação, lembretes, pesquisa e utilidades.
 
 <!-- coderabbit-ai-generated:v1 -->
 
@@ -239,7 +239,7 @@ As pesquisas limitam as respostas a 2 MB e não seguem redirecionamentos; se uma
 
 - `src/commands`: comandos por domínio; `src/core`: registro, permissões, moderação, reconexão e logs.
 - `src/database` e `src/systems`: SQLite, transações, jogos, economia, RPG, mídia e lembretes.
-- `assets/quanxi`: artes originais locais; `preview`: catálogo de leitura para testar os menus.
+- `assets/quanxi`: artes da Quanxi; `preview`: catálogo de leitura para testar os menus.
 <!-- coderabbit-ai-generated:v1 -->
 
 <!-- coderabbit-ai-generated-section:v1:78bcceba80192bec1d7fed0ebd54a02f64abce6843787bb31b52a6cbaef1161b -->
