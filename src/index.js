@@ -17,6 +17,7 @@ const { asset } = require("./systems/media");
 const { startDelivery } = require("./systems/reminders");
 const groupMessages = require("./systems/group-messages");
 const { startSettlement } = require("./systems/market");
+const { createQuanxiAI } = require("./core/quanxi-ai");
 
 async function main() {
   process.umask(0o077);
@@ -132,10 +133,19 @@ async function main() {
             botId,
             isActive: active,
           });
+          const ai = createQuanxiAI({
+            client,
+            store,
+            ownerId,
+            logger,
+            isActive: active,
+          });
           client.on("message", (m) =>
             processing
               .run(async () => {
-                if (active() && !(await moderate(m))) await route(m);
+                if (!active() || (await moderate(m))) return;
+                ai.observe(m);
+                if (!(await ai.handle(m))) await route(m);
               })
               .catch((e) =>
                 logger.error("Falha ao processar mensagem: " + e.name),
