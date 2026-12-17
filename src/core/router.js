@@ -224,6 +224,7 @@ function createRouter({
     const needsAdmin =
       cmd.permission === "admin" ||
       (confirmation && !ownerConfirmation && group);
+    if (cmd.hidden && !owner) return;
     if ((cmd.permission === "dono" || ownerConfirmation) && !owner) {
       await message.reply(
         english

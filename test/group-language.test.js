@@ -53,7 +53,7 @@ test("idioma de menus e avisos é isolado por grupo e limitado a administradores
   const economyEn = (await send("1@g.us", "2@c.us", "?menueco")).replies.join("\n");
   assert.match(economyEn, /\?saldo — Shows your virtual wallet and bank balance/);
   const economyPt = (await send("2@g.us", "2@c.us", "!menueco")).replies.join("\n");
-  assert.match(economyPt, /!saldo — Mostra carteira e banco virtuais/);
+  assert.match(economyPt, /!saldo › quanto tu tem/);
   assert.match((await send("1@g.us", "2@c.us", "?ajuda saldo")).replies[0], /Shows your virtual wallet and bank balance/);
   assert.match((await send("1@g.us", "2@c.us", "?buscarcmd virtual wallet")).replies[0], /\?saldo/);
   assert.match(

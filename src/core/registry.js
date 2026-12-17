@@ -50,6 +50,7 @@ class Registry {
     // event loop across every command and alias in the catalog.
     if (!query || query.length > 80) return [];
     return [...this.commands.values()]
+      .filter((c) => !c.hidden)
       .map((c) => {
         const names = [c.name, ...(c.aliases || [])].map(fold);
         const phrase = fold(
@@ -87,6 +88,7 @@ class Registry {
     const music = ["play", "ytmp3", "menuyt"].filter((n) => this.names.has(n));
     if (["musik", "music", "musk"].includes(name) && music.length) return music;
     const direct = [...this.names.keys()]
+      .filter((n) => !this.names.get(n).hidden)
       .map((n) => [n, distance(name, n)])
       .filter(([n, d]) => d <= Math.max(2, Math.floor(n.length / 3)))
       .sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]))
@@ -118,13 +120,14 @@ class Registry {
           this.names.has(n),
         );
       return [...this.commands.values()]
-        .filter((command) => command.category === category)
+        .filter((command) => command.category === category && !command.hidden)
         .slice(0, 3)
         .map((command) => command.name);
     }
     if (!this.suggestionTerms) {
       const terms = new Map();
       for (const command of this.commands.values()) {
+        if (command.hidden) continue;
         const words = new Set(
           fold(
             `${command.description} ${commandDescription(command, "en")}`,
@@ -168,7 +171,7 @@ class Registry {
   }
   menu(category, prefix, language = "pt") {
     const commands = [...this.commands.values()].filter(
-      (c) => !category || c.category === category,
+      (c) => !c.hidden && (!category || c.category === category),
     );
     return commands.map((c) => this.format(c, prefix, language)).join("\n");
   }

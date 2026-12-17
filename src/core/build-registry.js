@@ -5,6 +5,7 @@ const { categoryLabel } = require("./language");
 const { paginate } = require("./pagination");
 const { sectionFor } = require("./menu-sections");
 const menus = require("./menus.json");
+const style = require("./menu-style");
 const modules = [
   "general",
   "economy",
@@ -55,28 +56,29 @@ const modules = [
   "sticker-extras",
   "owner-ops",
   "image-tools",
+  "quanxi-extras",
 ];
 const menuInfo = {
   menufig: ["Figurinhas", "figurinhas", ["figmenu", "figurinha"]],
-  menuyt: ["YouTube"],
-  menupesquisa: ["Pesquisa"],
-  menuadmin: ["Administração"],
-  menugrupo: ["Grupo"],
-  menuamor: ["Amor"],
+  menuyt: ["YouTube", "menu"],
+  menupesquisa: ["Pesquisa", "vip"],
+  menuadmin: ["Administração", "dono"],
+  menugrupo: ["Grupo", "welcome"],
+  menuamor: ["Amor", "amor"],
   menujogos: ["Jogos", "jogos"],
-  menudiv: ["Diversão"],
-  menueco: ["Economia"],
+  menudiv: ["Diversão", "meme"],
+  menueco: ["Economia", "rpg"],
   menurpg: ["RPG", "rpg"],
-  menuzoeira: ["Zoeira"],
+  menuzoeira: ["Zoeira", "pelucia"],
   menumedidores: ["Medidores", "medidores"],
-  menuutil: ["Utilidades"],
-  menudown: ["Downloads"],
-  menunet: ["Internet"],
-  menuvip: ["VIP"],
-  menuferr: ["Ferramentas"],
-  menutexto: ["Textos"],
+  menuutil: ["Utilidades", "vip"],
+  menudown: ["Downloads", "goodbye"],
+  menunet: ["Internet", "perfil"],
+  menuvip: ["VIP", "vip"],
+  menuferr: ["Ferramentas", "jogos"],
+  menutexto: ["Textos", "amor"],
   menudono: ["Dono", "dono", ["menuadminowner"]],
-  menuoutros: ["Outros"],
+  menuoutros: ["Outros", "goodbye"],
 };
 function buildRegistry() {
   const registry = new Registry();
@@ -101,6 +103,7 @@ function buildRegistry() {
           );
         const related = {
           menugrupo: [
+            "avisoentrada",
             "configgrupo",
             "eventos",
             "eventoxp",
@@ -245,6 +248,8 @@ function buildRegistry() {
             "fechartorneio",
           ],
           menudiv: [
+            "quanxi",
+            "gn",
             "historia",
             "historias",
             "finalhistoria",
@@ -308,7 +313,11 @@ function buildRegistry() {
           if (!blocks.has(title)) blocks.set(title, []);
           blocks
             .get(title)
-            .push(registry.format(command, c.prefix, c.language));
+            .push(
+              english
+                ? registry.format(command, c.prefix, c.language)
+                : style.line(registry, command, c.prefix),
+            );
         }
         const tips = {
           menumedidores: `Nenhum laudo: cada resultado é sorteado. Explore com ${c.prefix}medidores.`,
@@ -335,12 +344,19 @@ function buildRegistry() {
             `Choose your next action from ${categoryLabel(category, "en").toLowerCase()}.`
           : tips[name] ||
             `Abra o arquivo de ${category.toLowerCase()} e escolha sua próxima ação.`;
-        const content = `「 ⚔️ ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}\n${english ? "Some descriptions and replies remain in Portuguese.\n" : ""}━━━━━━━━━━━━━━━━━━\n${[...blocks].map(([title, rows]) => title + "\n" + rows.join("\n")).join("\n\n")}\n━━━━━━━━━━━━━━━━━━\n${english ? "Tip" : "Dica"}: ${c.prefix}ajuda ${selected[0]?.name || "menu"}\n${english ? "_The fog waits._" : "_🏹 Escolhe logo. Eu não repito._"}`;
+        const styled = english
+          ? null
+          : style.render(name, category, blocks, c.prefix);
+        const content = styled
+          ? styled.intro + "\n" + styled.body
+          : `「 ⚔️ ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}\n${english ? "Some descriptions and replies remain in Portuguese.\n" : ""}━━━━━━━━━━━━━━━━━━\n${[...blocks].map(([title, rows]) => title + "\n" + rows.join("\n")).join("\n\n")}\n━━━━━━━━━━━━━━━━━━\n${english ? "Tip" : "Dica"}: ${c.prefix}ajuda ${selected[0]?.name || "menu"}\n${english ? "_The fog waits._" : "_🏹 Escolhe logo. Eu não repito._"}`;
         if (art && c.client) {
           const caption =
             content.length <= 1024
               ? content
-              : `「 ⚔️ ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}`;
+              : styled
+                ? styled.intro
+                : `「 ⚔️ ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}`;
           try {
             await c.client.sendMessage(c.chatId, asset(art), {
               caption,

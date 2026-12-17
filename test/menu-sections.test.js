@@ -7,13 +7,13 @@ const menus = require("../src/core/menus.json");
 function names(text) {
   return text
     .split("\n")
-    .filter((line) => line.startsWith("?"))
-    .map((line) => line.match(/^\?(\S+)/)[1]);
+    .filter((line) => /^(?:┃ )?\?/.test(line))
+    .map((line) => line.match(/^(?:┃ )?\?(\S+)/)[1]);
 }
 function grouped(text, title) {
-  const section = text.split(title + "\n")[1];
+  const section = text.split(`┣━━ *${title.replace(/^✧ /, "")}*\n`)[1];
   assert.ok(section, `missing section ${title}`);
-  return section.split("\n\n")[0];
+  return section.split("\n┣━━")[0];
 }
 test("organized menus keep original commands once and place related actions together", async () => {
   const registry = buildRegistry();

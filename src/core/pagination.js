@@ -11,7 +11,7 @@ function paginate(text, limit = 3300) {
     // Keep menu section headings with their first command when both fit.
     if (
       page &&
-      line.startsWith("✧ ") &&
+      (line.startsWith("✧ ") || line.startsWith("┣━━ ")) &&
       next &&
       line.length + 1 + next.length <= limit &&
       page.length + 1 + line.length + 1 + next.length > limit
