@@ -3,7 +3,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const { buildRegistry, menuInfo } = require("../src/core/build-registry");
-const { categoryLabel } = require("../src/core/language");
+const { categoryLabel, categoryIcon } = require("../src/core/language");
 const registry = buildRegistry();
 const assets = path.join(__dirname, "../assets/quanxi");
 const allowed = new Set([
@@ -74,7 +74,7 @@ const server = http.createServer(async (req, res) => {
   const nav = Object.entries(menuInfo)
     .map(
       ([key, [label]]) =>
-        `<a href="/?menu=${key}&amp;lang=${language}"${selected === key ? ' aria-current="page"' : ""}>${escape(categoryLabel(label, language))}</a>`,
+        `<a href="/?menu=${key}&amp;lang=${language}"${selected === key ? ' aria-current="page"' : ""}>${categoryIcon(label)} ${escape(categoryLabel(label, language))}</a>`,
     )
     .join("");
   const selectedLabel = entry

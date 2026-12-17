@@ -1,7 +1,7 @@
 "use strict";
 const { Registry } = require("./registry");
 const { asset } = require("../systems/media");
-const { categoryLabel } = require("./language");
+const { categoryLabel, categoryIcon } = require("./language");
 const { paginate } = require("./pagination");
 const { sectionFor } = require("./menu-sections");
 const menus = require("./menus.json");
@@ -81,6 +81,9 @@ const menuInfo = {
 function buildRegistry() {
   const registry = new Registry();
   for (const name of modules) require("../commands/" + name)(registry);
+  // Extensions choose alternate names after the built-in catalog is complete.
+  require("../commands/ai-tribunal")(registry);
+  require("../commands/conversa")(registry);
   for (const [name, [category, art, aliases]] of Object.entries(menuInfo))
     registry.add({
       name,
@@ -135,7 +138,12 @@ function buildRegistry() {
             "vinculos",
             "historicosocial",
           ],
-          menuadmin: ["configgrupo", "historicogrupo"],
+          menuadmin: [
+            "configgrupo",
+            "historicogrupo",
+            "semprefixo",
+            "falarquanxi",
+          ],
           menudono: ["limparhistorico"],
           menumedidores: ["medidores", "rankmedidor", "disputamedidor"],
           menujogos: [
@@ -209,6 +217,7 @@ function buildRegistry() {
             "passardetetive",
             "fechardetetive",
             "tribunal",
+            "menutribunal",
             "entrartribunal",
             "iniciartribunal",
             "tribunalatual",
@@ -335,12 +344,13 @@ function buildRegistry() {
             `Choose your next action from ${categoryLabel(category, "en").toLowerCase()}.`
           : tips[name] ||
             `Abra o arquivo de ${category.toLowerCase()} e escolha sua próxima ação.`;
-        const content = `「 ⚔️ ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}\n${english ? "Some descriptions and replies remain in Portuguese.\n" : ""}━━━━━━━━━━━━━━━━━━\n${[...blocks].map(([title, rows]) => title + "\n" + rows.join("\n")).join("\n\n")}\n━━━━━━━━━━━━━━━━━━\n${english ? "Tip" : "Dica"}: ${c.prefix}ajuda ${selected[0]?.name || "menu"}\n${english ? "_The fog waits._" : "_A névoa espera._"}`;
+        const icon = categoryIcon(category);
+        const content = `「 ⚔️ ${icon} ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}\n${english ? "Some descriptions and replies remain in Portuguese.\n" : ""}━━━━━━━━━━━━━━━━━━\n${[...blocks].map(([title, rows]) => title + "\n" + rows.join("\n")).join("\n\n")}\n━━━━━━━━━━━━━━━━━━\n💡 ${english ? "Tip" : "Dica"}: ${c.prefix}ajuda ${selected[0]?.name || "menu"}\n${english ? "_The fog waits._" : "_A névoa espera._"}`;
         if (art && c.client) {
           const caption =
             content.length <= 1024
               ? content
-              : `「 ⚔️ ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}`;
+              : `「 ⚔️ ${icon} ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}`;
           try {
             await c.client.sendMessage(c.chatId, asset(art), {
               caption,

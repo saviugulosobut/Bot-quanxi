@@ -1,7 +1,7 @@
 "use strict";
 const crypto = require("node:crypto");
 const { example, notes, englishNotes } = require("../core/help");
-const { categoryLabel } = require("../core/language");
+const { categoryLabel, categoryIcon } = require("../core/language");
 const { commandDescription, commandUsage } = require("../core/english");
 module.exports = function (reg) {
   const add = (d) => reg.add(d);
@@ -14,12 +14,12 @@ module.exports = function (reg) {
         require("../core/build-registry").menuInfo,
       ).map(
         ([n, [label]]) =>
-          `${c.prefix}${n} — ${categoryLabel(label, c.language)}`,
+          `${categoryIcon(label)} ${c.prefix}${n} — ${categoryLabel(label, c.language)}`,
       );
       const content =
         c.language === "en"
-          ? `「 ⚔️ QUANXI BOT 」\nThe First Devil Hunter.\n━━━━━━━━━━━━━━━━━━\n${lines.join("\n")}\n\n${c.prefix}menucompleto — all commands\nCommand names and some descriptions remain in Portuguese.\n\n“Strength does not need to be loud.”`
-          : `「 ⚔️ QUANXI BOT 」\nThe First Devil Hunter.\n━━━━━━━━━━━━━━━━━━\n${lines.join("\n")}\n\n${c.prefix}menucompleto — todos os comandos\n\n“A força não precisa fazer barulho.”`;
+          ? `「 ⚔️ QUANXI BOT 」\nThe First Devil Hunter.\n━━━━━━━━━━━━━━━━━━\n${lines.join("\n")}\n\n📚 ${c.prefix}menucompleto — all commands\n💬 Try typing menu without the prefix if enabled.\nCommand names and some descriptions remain in Portuguese.\n\n“Strength does not need to be loud.”`
+          : `「 ⚔️ QUANXI BOT 」\nThe First Devil Hunter.\n━━━━━━━━━━━━━━━━━━\n${lines.join("\n")}\n\n📚 ${c.prefix}menucompleto — todos os comandos\n💬 Se estiver liberado, use menu sem prefixo.\n\n“A força não precisa fazer barulho.”`;
       if (c.client) {
         try {
           await c.client.sendMessage(
@@ -67,10 +67,10 @@ module.exports = function (reg) {
       }
       if (page) pages.push(page);
       if (pages.length <= 1 || !c.message)
-        return `「 ${title} 」\n${pages.join("\n")}`;
+        return `「 ${categoryIcon(cat)} ${title} 」\n${pages.join("\n")}`;
       for (const [i, part] of pages.entries())
         await c.message.reply(
-          `「 ${title} ${i + 1}/${pages.length} 」\n${part}`,
+          `「 ${categoryIcon(cat)} ${title} ${i + 1}/${pages.length} 」\n${part}`,
         );
     },
   });
@@ -84,7 +84,7 @@ module.exports = function (reg) {
       for (const category of reg.categories()) {
         for (const line of [
           "",
-          "⚔️ " + categoryLabel(category, c.language),
+          categoryIcon(category) + " " + categoryLabel(category, c.language),
           ...reg.menu(category, c.prefix, c.language).split("\n"),
         ]) {
           if (page.length + line.length > 3500) {

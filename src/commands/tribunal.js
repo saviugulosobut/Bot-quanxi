@@ -4,7 +4,6 @@ const { reply, rethrowReply } = require("../core/reply");
 const tribunal = require("../systems/tribunal");
 const { publicGroupMembers } = require("../core/privacy");
 const aiTribunal = require("./ai-tribunal");
-const conversa = require("./conversa");
 module.exports = (reg) => {
   const add = (d) => reg.add({ category: "Jogos", permission: "grupo", ...d });
   const wrap = (fn) => async (c) => {
@@ -133,6 +132,4 @@ module.exports = (reg) => {
         : "🌙 Tribunal encerrado sem decisão.";
     }),
   });
-  aiTribunal(reg);
-  conversa(reg);
 };

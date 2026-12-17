@@ -5,7 +5,13 @@ Comando principal: `!tribunal crime @pessoa`, sem aspas. Exemplo: `!tribunal man
 ## Fluxo do tribunal
 
 1. Qualquer participante abre o caso com `!tribunal crime @pessoa`.
-2. O réu se defende com `!defesa texto` (uma vez, até 300 caracteres).
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:565eed5d14d8710450215614d51ea9180cc11eecd4589cac81a0b9a73d5d0381 -->
+
+2. O réu se defende com `!tbdefesa texto` (uma vez, até 300 caracteres). `!defesa` é o medidor fictício do RPG.
+
+<!-- /coderabbit-ai-generated:v1 -->
 3. Testemunhas usam `!depor texto` (até 5, uma por pessoa, 240 caracteres).
 4. O júri popular vota com `!jurar culpado|inocente` (acusador e réu não votam).
 5. Após a defesa, ou 90 segundos, o acusador (ou um admin) pede `!sentenca`. A juíza (Gemini) lê tudo e decide.
@@ -46,7 +52,13 @@ Salvaguardas:
 
 Uma mensagem que começa com o nome de um comando funciona sem o `!`: `menu`, `perfil`, `tribunal roubou a pizza @fulano`. Regras:
 
-- Comandos de administração, do dono e de confirmação sempre exigem o prefixo.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:e634750689129cefb0d50d93accd63c4d9af0e5a4e729b056dfd1831ec4dfe47 -->
+
+- Os comandos com prefixo continuam aceitos. Comandos de administração, do dono e de confirmação exigem prefixo. A exceção são pedidos explícitos dirigidos à Quanxi para abrir ou fechar o grupo.
+
+<!-- /coderabbit-ai-generated:v1 -->
 - Algumas palavras comuns (`sim`, `oi`, `caso`, `ajuda`, ...) nunca viram comando sem prefixo. A lista está em `BARE_BLOCK`, em `src/core/conversation.js`.
 - Um admin desliga por grupo com `!semprefixo off`. O dono desliga em todo o bot com a configuração `global:noprefix` = `off`.
 
@@ -62,7 +74,14 @@ No privado, ela responde a qualquer mensagem que não seja um comando. Respostas
 
 - Limites: 1 mensagem a cada 8 segundos por pessoa e 12 por 5 minutos por grupo.
 - A memória da conversa (últimas 6 trocas) fica só na RAM por 20 minutos e não vai para o banco.
-- Ela não executa comandos nem altera o grupo.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:23feaaffe437435de8e4f6a2acc89b6b8c2719f3b0a52dce6215289266399b4a -->
+
+- Para administrar as mensagens do grupo, use `Quanxi, fecha o grupo` ou `Quanxi, abre o grupo`. A primeira ordem deixa só os admins falarem; a segunda libera todos. Quem pediu e o bot precisam ser admins, e os recursos de conversa e comandos sem prefixo precisam estar ligados. `!mute` e `!unmute` continuam disponíveis.
+- Essas ordens usam o roteador local e não precisam de chave. O Gemini responde à conversa; as respostas dele não executam comandos. Mensagens comuns, perguntas e negações não mudam o grupo.
+
+<!-- /coderabbit-ai-generated:v1 -->
 - Admin liga e desliga por grupo com `!falarquanxi on|off`. O dono desliga em todo o bot com `global:talk` = `off`.
 
 ## Privacidade

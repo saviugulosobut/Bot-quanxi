@@ -392,7 +392,13 @@ module.exports = (reg) => {
         if (invalid) return invalid;
         return booleanResult(
           await c.chat.setMessagesAdminsOnly(enabled),
-          "⚔️ Configuração atualizada.",
+          enabled
+            ? c.language === "en"
+              ? "🔒 Group closed. Only admins can send messages."
+              : "⚔️ Configuração atualizada.\n🔒 Grupo fechado. Só admins podem enviar mensagens."
+            : c.language === "en"
+              ? "🔓 Group open. Everyone can send messages."
+              : "⚔️ Configuração atualizada.\n🔓 Grupo aberto. Todos podem enviar mensagens.",
         );
       },
     });

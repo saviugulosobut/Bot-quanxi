@@ -25,7 +25,7 @@ module.exports = (reg) => {
     "semprefixo",
     "group:noprefix",
     "comandos sem prefixo",
-    "Com ele ligado, a mensagem que começa com o nome de um comando (ex.: menu, perfil, tribunal crime @pessoa) funciona sem o prefixo. Comandos de administração continuam exigindo o prefixo.",
+    "Com ele ligado, a mensagem que começa com o nome de um comando (ex.: menu, perfil, tribunal crime @pessoa) funciona sem o prefixo. Comandos de administração exigem prefixo. As ordens “Quanxi, fecha o grupo” e “Quanxi, abre o grupo” são exceções quando a conversa também está ligada.",
   );
   toggle(
     "falarquanxi",

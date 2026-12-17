@@ -25,4 +25,30 @@ const english = Object.freeze({
 function categoryLabel(category, language) {
   return language === "en" ? english[category] || category : category;
 }
-module.exports = { categoryLabel };
+const icons = Object.freeze({
+  Geral: "🧭",
+  Figurinhas: "🎨",
+  YouTube: "🎬",
+  Pesquisa: "🔎",
+  Administração: "🛡️",
+  Grupo: "👥",
+  Amor: "💞",
+  Jogos: "🎮",
+  Diversão: "🎉",
+  Economia: "💰",
+  RPG: "🗡️",
+  Zoeira: "😂",
+  Medidores: "📊",
+  Utilidades: "🧰",
+  Downloads: "📥",
+  Internet: "🌐",
+  VIP: "💎",
+  Ferramentas: "🔧",
+  Textos: "📝",
+  Dono: "👑",
+  Outros: "📦",
+});
+function categoryIcon(category) {
+  return Object.hasOwn(icons, category) ? icons[category] : "✨";
+}
+module.exports = { categoryLabel, categoryIcon };

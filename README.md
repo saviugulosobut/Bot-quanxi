@@ -73,7 +73,17 @@ A pesquisa usa até três resultados, tem prazo de 25 segundos e depende da disp
 
 <!-- /coderabbit-ai-generated:v1 -->
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:c38e649bb0a27c65bf16cf97fc3cc3f664dba375a8cd3e4776f04003b1cc8b21 -->
+
 ## Menus e comandos
+
+Use `menu` ou `!menu`, e `menujogos` ou `!menujogos`. Comandos sem prefixo podem ser desativados pelo admin com `!semprefixo off`. Para conversar, configure `GEMINI_API_KEY` no `.env`, reinicie o bot e envie algo como “Quanxi, me explica o que é inflação”.
+
+No grupo, “Quanxi, fecha o grupo” deixa só os admins falarem; “Quanxi, abre o grupo” libera todos. As ordens passam pelas permissões de `!mute` e `!unmute`. Veja [configuração e exemplos](docs/TRIBUNAL_IA.md#falar-com-a-quanxi).
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
