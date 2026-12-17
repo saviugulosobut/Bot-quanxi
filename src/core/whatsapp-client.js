@@ -278,6 +278,7 @@ class WhatsAppClient extends EventEmitter {
         await this.sock.sendMessage(key.remoteJid, { delete: key });
       },
       hasQuotedMsg: !!ctx?.quotedMessage && !!ctx.stanzaId,
+      quotedId: ctx?.stanzaId,
       getQuotedMessage: async () =>
         ctx?.quotedMessage &&
         this.wrap({

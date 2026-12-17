@@ -114,6 +114,11 @@ function createRouter({
     if (!body.startsWith(prefix)) {
       const call = /^quanxi(?:\s+bot)?(?=$|[\s,:!?.])[\s,:!?.]*([\s\S]*)$/i.exec(body);
       if (call) body = prefix + "ia" + (call[1] ? " " + call[1] : "");
+      else if (
+        body &&
+        require("../commands/quanxi-chat").isAnswer(message.quotedId)
+      )
+        body = prefix + "ia " + body;
     }
     if (!body.startsWith(prefix) || body.length > 4000) return;
     const parsed = /^(\S+)(?:\s+([\s\S]+))?$/.exec(

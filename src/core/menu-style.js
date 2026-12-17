@@ -53,6 +53,7 @@ const short = {
   welcome: "recebe os novatos", goodbye: "se despede por ti",
   ping: "vê se tô viva", quanxi: "uma foto minha, de nada", gn: "boa noite",
   ia: "fala comigo (ou só escreve: quanxi ...)",
+  baixar: "manda o link que eu pego o vídeo", tocar: "diz a música que eu trago",
   avisoentrada: "me apresenta pro grupo",
   roast: "eu te humilho", azar: "hoje não é teu dia", morte: "como tu vai rodar",
   amor: "como anda o coração", alma: "vejo tua alma", ficha: "puxa a ficha",

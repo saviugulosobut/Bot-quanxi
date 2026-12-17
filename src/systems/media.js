@@ -1,6 +1,8 @@
 "use strict";
 const { spawn } = require("node:child_process");
 const path = require("node:path");
+const fs = require("node:fs");
+const os = require("node:os");
 const { Readable } = require("node:stream");
 const { createFrameSource } = require("./frame-source");
 const { MessageMedia } = require("../core/whatsapp-values");
@@ -46,6 +48,12 @@ function convert(
       : inputFormat === "webp"
         ? ["-f", "webp_pipe"]
         : [];
+    // O cabeçalho do WebP animado é corrigido no fim, então não pode sair por pipe.
+    const tempDir =
+      output === "webp" && animated
+        ? fs.mkdtempSync(path.join(os.tmpdir(), "quanxi-webp-"))
+        : null;
+    const temp = tempDir && path.join(tempDir, "saida.webp");
     const child = spawn(
       "ffmpeg",
       [
@@ -64,7 +72,7 @@ function convert(
         ...(animated ? ["-t", "8"] : ["-frames:v", "1"]),
         ...(filter ? ["-vf", filter] : []),
         ...formats[output],
-        "pipe:1",
+        ...(temp ? ["-loop", "0", "-y", temp] : ["pipe:1"]),
       ],
       { stdio: ["pipe", "pipe", "ignore"] },
     );
@@ -79,6 +87,7 @@ function convert(
       if (finished) return;
       finished = true;
       clearTimeout(timer);
+      if (tempDir) fs.rmSync(tempDir, { recursive: true, force: true });
       if (err) reject(err);
       else resolve(value);
     }
@@ -90,11 +99,23 @@ function convert(
         done(new Error("resultado muito grande"));
       } else parts.push(chunk);
     });
-    child.on("close", (code) =>
-      code === 0 && size
-        ? done(null, Buffer.concat(parts))
-        : done(new Error("conversão falhou")),
-    );
+    child.on("close", (code) => {
+      if (finished) return;
+      if (code === 0 && temp) {
+        try {
+          if (fs.statSync(temp).size > max)
+            return done(new Error("resultado muito grande"));
+          const data = fs.readFileSync(temp);
+          return data.length
+            ? done(null, data)
+            : done(new Error("conversão falhou"));
+        } catch {
+          return done(new Error("conversão falhou"));
+        }
+      }
+      if (code === 0 && size) done(null, Buffer.concat(parts));
+      else done(new Error("conversão falhou"));
+    });
     child.stdin.on("error", () => {});
     if (raw) {
       const stream = Readable.from(buffer);

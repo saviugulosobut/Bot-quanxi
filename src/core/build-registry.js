@@ -58,6 +58,7 @@ const modules = [
   "image-tools",
   "quanxi-extras",
   "quanxi-chat",
+  "quanxi-baixar",
 ];
 const menuInfo = {
   menufig: ["Figurinhas", "figurinhas", ["figmenu", "figurinha"]],
@@ -248,6 +249,7 @@ function buildRegistry() {
             "passartorneio",
             "fechartorneio",
           ],
+          menudown: ["baixar", "tocar"],
           menudiv: [
             "ia",
             "quanxi",

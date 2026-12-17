@@ -1,6 +1,8 @@
 "use strict";
 const examples = Object.freeze({
   ia: "qual a capital do Japão?",
+  baixar: "https://tiktok.com/@exemplo/video/123",
+  tocar: "Kick Back Kenshi Yonezu",
   categoria: "Jogos",
   buscarcmd: "YouTube",
   ajuda: "saldo",

@@ -69,7 +69,7 @@ No `.env` do bot, adicione `YT_DLP_PATH=` seguido do caminho completo exibido po
 
 <!-- coderabbit-ai-generated-section:v1:59f57de0941dd52767280a8b537ad7d0265303657bb097ed314e0ed13c0c0217 -->
 
-A pesquisa usa até três resultados, tem prazo de 25 segundos e depende da disponibilidade do YouTube; alguns vídeos podem exigir conta. Sem chave de API, `!ytinfo` procura o ID entre os resultados públicos e pode não encontrar vídeos não listados. O yt-dlp não é usado para baixar arquivos neste projeto.
+A pesquisa usa até três resultados, tem prazo de 25 segundos e depende da disponibilidade do YouTube; alguns vídeos podem exigir conta. Sem chave de API, `!ytinfo` procura o ID entre os resultados públicos e pode não encontrar vídeos não listados. `!baixar link` e `!tocar música` usam o mesmo yt-dlp para baixar (até 10 minutos e 15 MB).
 
 <!-- /coderabbit-ai-generated:v1 -->
 
