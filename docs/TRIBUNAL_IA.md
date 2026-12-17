@@ -1,0 +1,57 @@
+# Tribunal da Quanxi (juíza de IA)
+
+Comando principal: `!tribunal "crime" @pessoa`. Sem argumentos, `!tribunal` continua abrindo o tribunal fictício de 3 a 12 pessoas.
+
+## Fluxo
+
+1. Qualquer participante abre o caso: `!tribunal "mandou áudio de 10 minutos às 3h" @fulano`.
+2. O réu se defende com `!defesa texto` (uma vez, até 300 caracteres).
+3. Testemunhas usam `!depor texto` (até 5, uma por pessoa, 240 caracteres).
+4. O júri popular vota com `!jurar culpado|inocente` (acusador e réu não votam).
+5. Após a defesa, ou 90 segundos, o acusador (ou um admin) pede `!sentenca`. A juíza (Gemini) lê tudo e decide.
+6. O réu condenado pode usar `!apelar` uma vez. A Corte de Apelação pode manter ou reduzir a pena, nunca aumentar.
+
+Outros comandos: `!caso`, `!fichacriminal [@pessoa]`, `!ranktribunal`, `!menutribunal`. Admins: `!perdoar` (reverte a pena), `!executarsentenca` (confirma uma remoção recomendada), `!tribunalconfig`.
+
+## A IA opina, o código decide
+
+A juíza devolve só veredito, gravidade (0 a 5), má-fé e um texto. A pena sai de regras fixas em `src/systems/ai-trial.js`:
+
+| Gravidade | Pena |
+| --- | --- |
+| 0 | absolvição |
+| 1 | repreensão (sem consequência) |
+| 2 | advertência (soma em `!warnings`) |
+| 3 | multa fictícia de 100 a 400 lâminas (cresce com a reincidência) |
+| 4 e 5 | remoção |
+
+Salvaguardas:
+
+- Júri com 3 ou mais votos e 2/3 por inocente limita a pena a gravidade 2.
+- Administradores, dono, bot e IDs protegidos nunca são removidos; viram multa ou advertência.
+- Textos de acusação, defesa e depoimentos são tratados como não confiáveis (a juíza ignora ordens escritas neles) e a saída da IA é validada, sem links nem `@`.
+- A IA não recebe números de telefone: só os textos do caso, a contagem do júri e a ficha do réu.
+- Acusação de má-fé (absolvição com `bad_faith`) multa o acusador em até 50 lâminas.
+- Limites: um caso por grupo, 3 acusações por pessoa por dia, 6 horas entre julgamentos da mesma pessoa.
+
+## Modos (`!tribunalconfig modo ...`)
+
+- `sugestao` (padrão): a juíza recomenda a remoção e um admin executa com `!executarsentenca` e `!confirmar`.
+- `auto`: o bot remove sozinho 60 segundos após a sentença, apenas se a IA der gravidade 4 ou 5 **e** o júri (3+ votos, 2/3) também condenar. Dá tempo para `!apelar` ou `!perdoar`. Exige `modo auto confirmo` e o bot administrador.
+- `off`: desativa o tribunal de IA no grupo.
+
+`!tribunalconfig limpar` apaga o histórico do grupo.
+
+## Privacidade
+
+Os textos do caso são enviados à API do Gemini (Google) e guardados no banco até o caso expirar (30 minutos). O histórico guarda a acusação (até 200 caracteres), as partes e o resultado, para ficha e ranking.
+
+## Configuração
+
+```
+GEMINI_API_KEY=sua_chave
+# opcional
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+Artes opcionais em `assets/quanxi/`: `tribunal-abertura.png`, `tribunal-culpado.png`, `tribunal-inocente.png`, `tribunal-ban.png`, `tribunal-menu.png`. Sem elas, o bot usa `jogos.png`.
