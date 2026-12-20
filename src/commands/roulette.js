@@ -15,11 +15,12 @@ module.exports = (reg) => {
       const en = c.language === "en";
       // Com banco, o tambor é global e persistente: a rodada não depende de
       // quem puxa. Sem banco (só em testes antigos) usa o tambor individual.
-      // c.messageId é opcional; quando existe, repetir a mesma mensagem não
-      // avança o tambor.
+      // O router já descarta mensagens repetidas (message_receipts); o
+      // requestId é uma segunda barreira contra reentrega.
+      const messageId = c.message?.id?._serialized;
       const result = c.store
         ? roulette.pullGlobal(c.store, {
-            requestId: c.messageId ? `roleta:${c.messageId}` : undefined,
+            requestId: messageId ? `roleta:${messageId}` : undefined,
           })
         : roulette.pull(c.chatId, c.actor);
       const header = `🔫 ${en ? "Round" : "Rodada"} ${result.round}/${roulette.ROUNDS}`;
