@@ -49,7 +49,7 @@ test("menus longos enviam arte e páginas; falha na imagem preserva texto", asyn
   assert.equal(await reg.get("menujogos").run(c), undefined);
   assert.equal(images.length, 1);
   assert.equal(order[0], "art");
-  assert.equal(images[0][2].mediaUploadTimeoutMs, 2000);
+  assert.equal(images[0][2].mediaUploadTimeoutMs, 6000);
   assert.ok(replies.length >= 2);
   assert.ok(replies.every((text) => text.length < 3500));
   assert.ok(

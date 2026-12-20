@@ -48,7 +48,7 @@ test("retorno tardio da identidade não acessa banco fechado", async () => {
 
 test("retorno tardio da conversa não acessa banco fechado", async () => {
   let resolveChat;
-  const f = setup();
+  const f = setup({ category: "Utilidades" });
   const job = f.route(f.message("1@c.us", () => new Promise((resolve) => { resolveChat = resolve; })));
   await new Promise((resolve) => setImmediate(resolve));
   f.stop();

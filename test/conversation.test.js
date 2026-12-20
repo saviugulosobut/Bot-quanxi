@@ -177,7 +177,10 @@ test("usuário banido, falta de chave e falha da IA não derrubam o roteamento",
   });
   try {
     assert.equal(await failing.talk(failing.msg("quanxi oi")), true);
-    assert.equal(failing.replies.length, 0);
+    assert.equal(failing.replies.length, 1);
+    failing.tick(9000);
+    assert.equal(await failing.talk(failing.msg("quanxi oi de novo")), true);
+    assert.equal(failing.replies.length, 1); // aviso limitado a 1 a cada 10 min
   } finally {
     failing.store.close();
   }
