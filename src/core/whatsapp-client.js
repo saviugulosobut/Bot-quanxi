@@ -8,6 +8,11 @@ const local = (id) =>
     : undefined;
 const remote = (id) => id.replace(/@c\.us$/, "@s.whatsapp.net");
 const identity = (id) => ({ _serialized: id });
+// Metadados de grupo recentes são reaproveitados pelas consultas de conversa; os
+// eventos de grupo e de participantes invalidam a cópia assim que algo muda.
+const CHAT_FRESH_MS = 20000;
+// Imagens já enviadas (menus) são reenviadas sem novo upload por algumas horas.
+const MEDIA_REUSE_MS = 3 * 60 * 60 * 1000;
 
 class WhatsAppClient extends EventEmitter {
   constructor({
@@ -19,6 +24,7 @@ class WhatsAppClient extends EventEmitter {
     super();
     Object.assign(this, { authPath, phone, signal, load });
     this.groups = new Map();
+    this.uploaded = new WeakMap();
     this.closed = false;
     this.credsWritten = Promise.resolve();
   }
@@ -140,13 +146,24 @@ class WhatsAppClient extends EventEmitter {
     const sock = this.sock;
     const isGroup = id.endsWith("@g.us");
     if (!isGroup) return { id: identity(id), isGroup, participants: [] };
-    const metadata = await sock.groupMetadata(id);
-    if (metadata?.id !== id || !Array.isArray(metadata.participants))
-      throw Error("Metadados do grupo indisponíveis.");
-    this.groups.delete(id);
-    this.groups.set(id, { metadata, until: Date.now() + 30000 });
-    if (this.groups.size > 256)
-      this.groups.delete(this.groups.keys().next().value);
+    const cached = this.groups.get(id);
+    let metadata =
+      cached && Date.now() - cached.fetched < CHAT_FRESH_MS
+        ? cached.metadata
+        : undefined;
+    if (!metadata) {
+      metadata = await sock.groupMetadata(id);
+      if (metadata?.id !== id || !Array.isArray(metadata.participants))
+        throw Error("Metadados do grupo indisponíveis.");
+      this.groups.delete(id);
+      this.groups.set(id, {
+        metadata,
+        fetched: Date.now(),
+        until: Date.now() + 30000,
+      });
+      if (this.groups.size > 256)
+        this.groups.delete(this.groups.keys().next().value);
+    }
     const change = (action) => async (ids) => {
       this.groups.delete(id);
       try {
@@ -216,10 +233,58 @@ class WhatsAppClient extends EventEmitter {
         mentions,
       };
     } else content = { text: value, mentions, linkPreview: null };
-    return this.sock.sendMessage(remote(id), content, {
+    const reusable =
+      !quoted &&
+      process.env.MEDIA_REUSE !== "off" &&
+      value instanceof MessageMedia &&
+      !!content.image;
+    if (reusable) {
+      const hit = this.uploaded.get(value);
+      if (hit && hit.until > Date.now()) {
+        try {
+          return await this.relayImage(id, hit.image, options.caption, mentions);
+        } catch {
+          this.uploaded.delete(value); // volta ao envio normal, com upload
+        }
+      }
+    }
+    const sent = await this.sock.sendMessage(remote(id), content, {
       quoted,
       mediaUploadTimeoutMs: options.mediaUploadTimeoutMs,
     });
+    if (reusable) {
+      // eslint-disable-next-line no-unused-vars
+      const { caption, contextInfo, ...image } = sent?.message?.imageMessage || {};
+      if (
+        image.url &&
+        image.directPath &&
+        image.mediaKey &&
+        image.fileSha256 &&
+        image.fileEncSha256
+      )
+        this.uploaded.set(value, { image, until: Date.now() + MEDIA_REUSE_MS });
+    }
+    return sent;
+  }
+
+  // Reenvia uma imagem já hospedada pelo WhatsApp: só a legenda muda, sem upload.
+  async relayImage(id, image, caption, mentions) {
+    const jid = remote(id);
+    const message = this.api.generateWAMessageFromContent(
+      jid,
+      {
+        imageMessage: {
+          ...image,
+          caption,
+          ...(mentions.length ? { contextInfo: { mentionedJid: mentions } } : {}),
+        },
+      },
+      { userJid: this.sock.user.id },
+    );
+    await this.sock.relayMessage(jid, message.message, {
+      messageId: message.key.id,
+    });
+    return message;
   }
 
   wrap(raw) {
