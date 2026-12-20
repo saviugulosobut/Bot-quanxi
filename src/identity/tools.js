@@ -7,6 +7,8 @@
 const ids = require("./identities");
 const { IdentityError } = ids;
 
+const prepared = new WeakSet();
+
 const SCOPE_PROP = {
   type: "STRING",
   enum: ["group", "global"],
@@ -132,6 +134,10 @@ function checkArgs(args, tool) {
 
 // Nunca lança erro esperado: devolve { ok:false, code, message } para o Gemini.
 function executeTool(store, ctx, name, args, now = Date.now()) {
+  if (!prepared.has(store)) {
+    ids.migrate(store);
+    prepared.add(store);
+  }
   const tool = Object.hasOwn(TOOLS, name) ? TOOLS[name] : null;
   try {
     if (!tool) throw new IdentityError("UNKNOWN_TOOL", "Ferramenta desconhecida.");
