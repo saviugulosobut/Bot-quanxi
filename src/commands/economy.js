@@ -301,7 +301,7 @@ module.exports = (reg) => {
         const before = c.store.user(c.actor).wallet;
         const won = gamble(c.store, c.actor, c.args[0]);
         const after = c.store.user(c.actor).wallet;
-        return `🪙 ${won ? "A moeda caiu a seu favor" : "Desta vez a moeda escolheu o outro lado"}. Aposta: ${c.args[0]} lâminas fictícias.\nCarteira: ${before} → ${after}.`;
+        return `🪙 ${won ? "A moeda caiu a seu favor" : "Desta vez a moeda escolheu o outro lado"}. Aposta: ${c.args[0]} lâminas.\nCarteira: ${before} → ${after}.`;
       } catch (e) {
         rethrowUnexpected(e);
         return `⚠️ ${e.message}.`;
@@ -334,7 +334,7 @@ module.exports = (reg) => {
             ownerId: c.ownerId,
           });
           const after = c.store.user(c.actor).wallet;
-          return `🎲 ${result.win ? "A operação fictícia deu certo" : "A operação fictícia terminou em retirada"}. ${result.delta >= 0 ? "+" : ""}${result.delta} lâminas.\nSua carteira agora tem ${after}; a próxima tentativa espera uma hora.`;
+          return `🎲 ${result.win ? "A operação deu certo" : "A operação terminou em retirada"}. ${result.delta >= 0 ? "+" : ""}${result.delta} lâminas.\nSua carteira agora tem ${after}; a próxima tentativa espera uma hora.`;
         } catch (e) {
           rethrowUnexpected(e);
           return `⚠️ ${e.message}.`;
@@ -353,7 +353,7 @@ module.exports = (reg) => {
   add({
     name: "abrir",
     usage: "caixa",
-    description: "Abre uma caixa fictícia do inventário",
+    description: "Abre uma caixa do inventário",
     run: async (c) => {
       if (c.args.length !== 1 || c.args[0] !== "caixa")
         return `Use ${c.prefix}abrir caixa. A caixa vem da loja ou do mercado.`;
@@ -382,7 +382,7 @@ module.exports = (reg) => {
     name: "presentear",
     permission: "grupo",
     usage: "@pessoa item [quantidade]",
-    description: "Entrega itens fictícios da sua mochila",
+    description: "Entrega itens da sua mochila",
     run: async (c) => {
       const raw = c.message.mentionedIds?.[0],
         target = await c.target();
