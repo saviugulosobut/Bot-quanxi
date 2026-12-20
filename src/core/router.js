@@ -134,12 +134,25 @@ function createRouter({
       return;
     }
     const chatId = message.from,
-      lookup = await require("./chat-lookup").lookupChat(client, message, {
+      groupId = !!chatId?.endsWith("@g.us");
+    // Menus e ajuda (categoria "Geral") não leem participantes: pular a consulta
+    // ao WhatsApp deixa essas respostas imediatas, sem esperar os metadados do grupo.
+    const light =
+      registry.get(name)?.category === "Geral" &&
+      !store.setting("custom", name) &&
+      !(groupId && store.setting(chatId, "custom:" + name));
+    let chat, group;
+    if (light) {
+      chat = { id: { _serialized: chatId }, isGroup: groupId, participants: [] };
+      group = groupId;
+    } else {
+      const lookup = await require("./chat-lookup").lookupChat(client, message, {
         timeoutMs: chatTimeoutMs,
         isActive,
-      }),
-      chat = lookup.status === "ok" ? lookup.chat : null,
+      });
+      chat = lookup.status === "ok" ? lookup.chat : null;
       group = !!chat?.isGroup;
+    }
     if (!isActive()) return;
     if (!chat || group !== message.from?.endsWith("@g.us")) {
       await message.reply(
