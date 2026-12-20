@@ -210,4 +210,166 @@ async function generateText({
   });
 }
 
-module.exports = { GeminiError, available, generateJson, generateText };
+// Function calling. O modelo pede ferramentas; `execute(name, args)` roda no
+// backend (valida, autoriza, grava) e devolve um objeto simples, que volta ao
+// modelo como functionResponse. Limites: maxSteps rodadas ao modelo e
+// maxCallsPerStep chamadas por rodada. Devolve { text, calls }, em que calls
+// guarda só nome, ok, code e message (nunca os argumentos).
+async function generateWithTools({
+  system,
+  turns,
+  declarations,
+  execute,
+  maxSteps = 3,
+  maxCallsPerStep = 3,
+  temperature = 0.9,
+  maxOutputTokens = 512,
+  thinkingBudget = 0,
+  timeoutMs = 20000,
+  env = process.env,
+  fetchImpl = globalThis.fetch,
+}) {
+  if (!available(env)) throw new GeminiError("NO_KEY", "GEMINI_API_KEY ausente");
+  const contents = turns.map((turn) => ({
+    role: turn.role,
+    parts: [{ text: turn.text }],
+  }));
+  const calls = [];
+  let chosen = null;
+
+  async function post(model, config) {
+    const response = await fetchImpl(`${ENDPOINT}${model}:generateContent`, {
+      method: "POST",
+      redirect: "error",
+      headers: {
+        "content-type": "application/json",
+        "x-goog-api-key": env.GEMINI_API_KEY,
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents,
+        tools: [{ functionDeclarations: declarations }],
+        toolConfig: { functionCallingConfig: { mode: "AUTO" } },
+        generationConfig: config,
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const raw = await response.text();
+    if (raw.length > MAX_BODY)
+      throw new GeminiError("BAD_RESPONSE", "resposta grande demais");
+    if (!response.ok)
+      throw new GeminiError(
+        "HTTP",
+        `Gemini respondeu ${response.status}`,
+        response.status,
+      );
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new GeminiError("BAD_RESPONSE", "corpo inválido");
+    }
+    const parts = data.candidates?.[0]?.content?.parts;
+    if (!Array.isArray(parts) || !parts.length)
+      throw new GeminiError("BLOCKED", "resposta bloqueada ou vazia");
+    return parts;
+  }
+
+  async function ask(model) {
+    const thinking = thinkingFor(model, thinkingBudget);
+    const full = {
+      temperature,
+      maxOutputTokens,
+      ...(thinking ? { thinkingConfig: thinking } : {}),
+    };
+    try {
+      return await post(model, full);
+    } catch (error) {
+      if (error?.status !== 400) throw error;
+      return post(model, { maxOutputTokens });
+    }
+  }
+
+  // A escolha do modelo (com queda para o próximo em 404) vale só na primeira
+  // rodada; as seguintes ficam no mesmo modelo, porque o histórico de
+  // ferramentas é devolvido a ele.
+  async function turn() {
+    if (chosen) return ask(chosen);
+    let last;
+    for (const model of modelList(env)) {
+      try {
+        const parts = await ask(model);
+        chosen = model;
+        preferred = model;
+        return parts;
+      } catch (error) {
+        last = error;
+        if (error instanceof GeminiError && error.status === 404) continue;
+        throw error;
+      }
+    }
+    throw last;
+  }
+
+  await acquire();
+  try {
+    for (let step = 0; step < maxSteps; step++) {
+      const parts = await turn();
+      const requested = parts.filter((part) => part && part.functionCall);
+      if (!requested.length) {
+        const text = parts
+          .filter((part) => part && part.thought !== true)
+          .map((part) => (typeof part.text === "string" ? part.text : ""))
+          .join("");
+        return { text, calls };
+      }
+      contents.push({ role: "model", parts });
+      const answers = [];
+      for (const [index, part] of requested.entries()) {
+        const name = String(part.functionCall.name || "");
+        const args =
+          part.functionCall.args && typeof part.functionCall.args === "object"
+            ? part.functionCall.args
+            : {};
+        let result;
+        if (index >= maxCallsPerStep)
+          result = {
+            ok: false,
+            code: "TOO_MANY_CALLS",
+            message: "Muitas chamadas de uma vez.",
+          };
+        else
+          try {
+            result = await execute(name, args);
+          } catch {
+            result = { ok: false, code: "INTERNAL", message: "Falha interna." };
+          }
+        if (!result || typeof result !== "object") result = { ok: false };
+        calls.push({
+          name,
+          ok: result.ok === true,
+          code: result.code,
+          message: result.message,
+        });
+        answers.push({ functionResponse: { name, response: result } });
+      }
+      contents.push({ role: "user", parts: answers });
+    }
+    return { text: "", calls };
+  } catch (error) {
+    if (error instanceof GeminiError) throw error;
+    if (error?.name === "TimeoutError" || error?.name === "AbortError")
+      throw new GeminiError("TIMEOUT", "tempo esgotado");
+    throw new GeminiError("NETWORK", "falha de rede");
+  } finally {
+    release();
+  }
+}
+
+module.exports = {
+  GeminiError,
+  available,
+  generateJson,
+  generateText,
+  generateWithTools,
+};

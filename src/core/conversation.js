@@ -2,6 +2,7 @@
 // Entrada de mensagens sem o prefixo: comandos sem "!" e conversa com a Quanxi.
 // Encaminha comandos reconhecidos ao roteador ou responde em conversa.
 const gemini = require("../systems/gemini");
+const identityAi = require("../identity/chat");
 const { phoneId } = require("./router");
 
 // Palavras comuns demais para virarem comando por acidente.
@@ -139,6 +140,8 @@ function createConversation({
   logger = console,
   now = Date.now,
   generate = gemini.generateText,
+  generateTools = gemini.generateWithTools,
+  prepareTools = identityAi.prepare,
   available = gemini.available,
 }) {
   const history = new Map();
@@ -271,10 +274,30 @@ function createConversation({
       ];
       let answer;
       try {
-        answer = sanitize(
-          await generate({ system: systemFor(new Date(now())), turns }),
-          800,
-        );
+        // Ferramentas de identidade: só quando a mensagem sugere nomes/apelidos.
+        let tooling = null;
+        try {
+          tooling = await prepareTools({
+            client, store, message, group, actor, ownerId, botId, text, isActive,
+          });
+        } catch {
+          tooling = null;
+        }
+        if (!isActive()) return true;
+        if (tooling) {
+          const out = await generateTools({
+            system: `${systemFor(new Date(now()))}\n${tooling.system}`,
+            turns,
+            declarations: tooling.declarations,
+            execute: tooling.execute,
+          });
+          answer = sanitize(out.text || identityAi.summarize(out.calls), 800);
+        } else {
+          answer = sanitize(
+            await generate({ system: systemFor(new Date(now())), turns }),
+            800,
+          );
+        }
       } catch (error) {
         if (error?.code === "BUSY")
           await message.reply(
