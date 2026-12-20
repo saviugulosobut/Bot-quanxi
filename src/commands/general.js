@@ -10,22 +10,22 @@ module.exports = function (reg) {
     category: "Geral",
     description: "Mostra as categorias",
     run: async (c) => {
-      const lines = Object.entries(
-        require("../core/build-registry").menuInfo,
-      ).map(
-        ([n, [label]]) =>
-          `${categoryIcon(label)} ${c.prefix}${n} — ${categoryLabel(label, c.language)}`,
-      );
-      const content =
-        c.language === "en"
-          ? `「 ⚔️ QUANXI BOT 」\nThe First Devil Hunter.\n━━━━━━━━━━━━━━━━━━\n${lines.join("\n")}\n\n📚 ${c.prefix}menucompleto — all commands\n💬 Try typing menu without the prefix if enabled.\nCommand names and some descriptions remain in Portuguese.\n\n“Strength does not need to be loud.”`
-          : `「 ⚔️ QUANXI BOT 」\nThe First Devil Hunter.\n━━━━━━━━━━━━━━━━━━\n${lines.join("\n")}\n\n📚 ${c.prefix}menucompleto — todos os comandos\n💬 Se estiver liberado, use menu sem prefixo.\n\n“A força não precisa fazer barulho.”`;
+      const { mainMenu } = require("../core/menu-style");
+      const content = mainMenu({
+        prefix: c.prefix,
+        language: c.language,
+        info: require("../core/build-registry").menuInfo,
+        commandCount: reg.commands.size,
+        talk:
+          require("../systems/gemini").available() &&
+          (c.store?.setting("global", "talk", "on") ?? "on") !== "off",
+      });
       if (c.client) {
         try {
           await c.client.sendMessage(
             c.chatId,
             require("../systems/media").asset("menu"),
-            { caption: content, mediaUploadTimeoutMs: 2000 },
+            { caption: content, mediaUploadTimeoutMs: 6000 },
           );
           return;
         } catch {
