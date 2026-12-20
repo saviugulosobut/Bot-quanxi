@@ -1,0 +1,11 @@
+# Nem todo recurso do bot usa API externa: só a conversa por nome (Gemini) e
+# alguns comandos de pesquisa/download. Os demais funcionam localmente.
+language: pt-BR
+reviews:
+  path_instructions:
+    - path: "src/**"
+      instructions: |
+        Não presuma que um comando precisa de API ou chave. Menus, jogos,
+        economia, roleta-russa, moderação e utilidades de texto são locais.
+        Aponte falta de chave de API apenas em src/systems/gemini.js e nos
+        comandos que chamam serviços externos explicitamente.
