@@ -96,4 +96,10 @@ GEMINI_API_KEY=sua_chave
 GEMINI_MODEL=gemini-2.5-flash
 ```
 
-Artes opcionais em `assets/quanxi/`: `tribunal-abertura.png`, `tribunal-culpado.png`, `tribunal-inocente.png`, `tribunal-ban.png`, `tribunal-menu.png`. Sem elas, o bot usa `jogos.png`.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:bfc44ccf093fb5673ff4c7392f299f6c40a3d4d44cb8af6c42a17265baf4b7a5 -->
+
+Artes opcionais em `assets/quanxi/`: `tribunal-abertura.png`, `tribunal-culpado.png`, `tribunal-inocente.png`, `tribunal-ban.png`, `tribunal-menu.png`. Sem esses arquivos, o bot usa as imagens fornecidas para o projeto.
+
+<!-- /coderabbit-ai-generated:v1 -->

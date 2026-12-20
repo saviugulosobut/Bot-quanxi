@@ -4,7 +4,13 @@
 
 # QUANXI BOT
 
-Bot em português para grupos de WhatsApp, inspirado em Quanxi, de *Chainsaw Man*. São 20 menus, nove ilustrações originais, economia e RPG fictícios, jogos, moderação, lembretes, pesquisa e utilidades.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:3343ef961ee0ec9c12bee3b681ed7ccaac692b79cfdb0cbd1037dd24f2de84eb -->
+
+Bot em português para grupos de WhatsApp, inspirado em Quanxi, de *Chainsaw Man*. São 20 menus, seis imagens fornecidas para as artes, economia e RPG fictícios, jogos, moderação, lembretes, pesquisa e utilidades.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- coderabbit-ai-generated:v1 -->
 
@@ -249,7 +255,13 @@ As pesquisas limitam as respostas a 2 MB e não seguem redirecionamentos; se uma
 
 - `src/commands`: comandos por domínio; `src/core`: registro, permissões, moderação, reconexão e logs.
 - `src/database` e `src/systems`: SQLite, transações, jogos, economia, RPG, mídia e lembretes.
-- `assets/quanxi`: artes originais locais; `preview`: catálogo de leitura para testar os menus.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:7654eebb483fed53f21bc978543278deb1022571f0ec3efd442c2438006ce3d7 -->
+
+- `assets/quanxi`: imagens fornecidas localmente; `preview`: catálogo de leitura para testar os menus.
+
+<!-- /coderabbit-ai-generated:v1 -->
 <!-- coderabbit-ai-generated:v1 -->
 
 <!-- coderabbit-ai-generated-section:v1:78bcceba80192bec1d7fed0ebd54a02f64abce6843787bb31b52a6cbaef1161b -->

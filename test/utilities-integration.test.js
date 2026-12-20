@@ -61,7 +61,7 @@ test("figurinha de texto animada produz quadros diferentes com FFmpeg", async ()
   assert.match(list, /8\. rpg/);
   assert.match(list, /9\. medidores/);
   await registry.get("figpack").run({ ...context, args: ["9"] });
-  assert.equal(sent[2][1].mimetype, "image/png");
+  assert.equal(sent[2][1].mimetype, "image/jpeg");
   assert.equal(sent[2][2].sendMediaAsSticker, true);
 });
 

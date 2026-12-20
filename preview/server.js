@@ -5,18 +5,7 @@ const path = require("node:path");
 const { buildRegistry, menuInfo } = require("../src/core/build-registry");
 const { categoryLabel, categoryIcon } = require("../src/core/language");
 const registry = buildRegistry();
-const assets = path.join(__dirname, "../assets/quanxi");
-const allowed = new Set([
-  "perfil",
-  "rpg",
-  "medidores",
-  "menu",
-  "dono",
-  "jogos",
-  "figurinhas",
-  "welcome",
-  "goodbye",
-]);
+const { files, assetPath } = require("../src/systems/asset-catalog");
 const escape = (s) =>
   String(s).replace(
     /[&<>"']/g,
@@ -49,13 +38,15 @@ const server = http.createServer(async (req, res) => {
       "text/css",
       fs.readFileSync(path.join(__dirname, "styles.css")),
     );
-  const image = /^\/art\/(\w+)\.png$/.exec(url.pathname)?.[1];
-  if (allowed.has(image))
+  const image = /^\/art\/([\w-]+)\.(?:png|jpg)$/.exec(url.pathname)?.[1];
+  if (image && Object.hasOwn(files, image)) {
+    const file = assetPath(image);
     return respond(
       200,
-      "image/png",
-      fs.readFileSync(path.join(assets, image + ".png")),
+      file.endsWith(".png") ? "image/png" : "image/jpeg",
+      fs.readFileSync(file),
     );
+  }
   if (url.pathname !== "/") return respond(404, "text/plain", "Não encontrado");
   const requested = url.searchParams.get("menu") || "menu";
   const selected =
@@ -86,7 +77,7 @@ const server = http.createServer(async (req, res) => {
   return respond(
     200,
     "text/html; charset=utf-8",
-    `<!doctype html><html lang="${language === "en" ? "en" : "pt-BR"}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QUANXI BOT — Menus</title><link rel="stylesheet" href="/styles.css"><body><header><a href="/">⚔ QUANXI BOT</a><p>${language === "en" ? "WhatsApp menu preview" : "Prévia dos menus do WhatsApp"}</p><div class="language-switch" role="group" aria-label="${language === "en" ? "Interface language" : "Idioma da interface"}"><a href="/?menu=${selected}&amp;lang=pt" lang="pt-BR"${language === "pt" ? ' aria-current="true"' : ""}>Português</a><a href="/?menu=${selected}&amp;lang=en" lang="en"${language === "en" ? ' aria-current="true"' : ""}>English</a></div></header><main><nav class="desktop-categories" aria-label="${categories}">${nav}</nav><details class="mobile-categories"><summary>${categories}: ${escape(selectedLabel)}</summary><nav aria-label="${categories}">${nav}</nav></details><section><h1>${escape(selectedLabel)}</h1><article><img src="/art/${entry?.[1] || "menu"}.png" width="640" height="640" alt="${language === "en" ? "Original illustration inspired by Quanxi" : "Ilustração original inspirada em Quanxi"}"><pre>${escape(preview)}</pre></article><p>${language === "en" ? "This preview uses the bot catalog. No WhatsApp account is used. Some descriptions and replies remain in Portuguese." : "Esta prévia lê o mesmo catálogo do bot. Nenhuma conta do WhatsApp é usada."}</p></section></main></body></html>`,
+    `<!doctype html><html lang="${language === "en" ? "en" : "pt-BR"}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QUANXI BOT — Menus</title><link rel="stylesheet" href="/styles.css"><body><header><a href="/">⚔ QUANXI BOT</a><p>${language === "en" ? "WhatsApp menu preview" : "Prévia dos menus do WhatsApp"}</p><div class="language-switch" role="group" aria-label="${language === "en" ? "Interface language" : "Idioma da interface"}"><a href="/?menu=${selected}&amp;lang=pt" lang="pt-BR"${language === "pt" ? ' aria-current="true"' : ""}>Português</a><a href="/?menu=${selected}&amp;lang=en" lang="en"${language === "en" ? ' aria-current="true"' : ""}>English</a></div></header><main><nav class="desktop-categories" aria-label="${categories}">${nav}</nav><details class="mobile-categories"><summary>${categories}: ${escape(selectedLabel)}</summary><nav aria-label="${categories}">${nav}</nav></details><section><h1>${escape(selectedLabel)}</h1><article><img src="/art/${entry?.[1] || "menu"}.jpg" alt="${language === "en" ? "Quanxi image supplied by the user" : "Imagem da Quanxi enviada pelo usuário"}"><pre>${escape(preview)}</pre></article><p>${language === "en" ? "This preview uses the bot catalog. No WhatsApp account is used. Some descriptions and replies remain in Portuguese." : "Esta prévia lê o mesmo catálogo do bot. Nenhuma conta do WhatsApp é usada."}</p></section></main></body></html>`,
   );
 });
 server.listen(Number(process.env.PREVIEW_PORT || 4173), "0.0.0.0");

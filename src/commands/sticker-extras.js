@@ -66,7 +66,7 @@ module.exports = (reg) => {
     add({
       name,
       usage: name === "figpack" ? "[1-9]" : undefined,
-      description: "Envia figurinha da coleção de artes originais",
+      description: "Envia figurinha da coleção de imagens da Quanxi",
       run: async (c) => {
         const index =
           name === "figpack"

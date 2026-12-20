@@ -68,7 +68,7 @@ test("menu com e sem ! envia a mesma arte e legenda com emojis", async (t) => {
   await send("menu", member);
   await send("!menu", member);
   assert.equal(images.length, 2);
-  assert.equal(images[0][1].mimetype, "image/png");
+  assert.equal(images[0][1].mimetype, "image/jpeg");
   const caption = images[0][2].caption;
   assert.equal(caption, images[1][2].caption);
   assert.ok(caption.length <= 1024);

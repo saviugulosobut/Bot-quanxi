@@ -2,15 +2,14 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const http = require("node:http");
-const fs = require("node:fs");
-const path = require("node:path");
 const { Readable } = require("node:stream");
 const { once } = require("node:events");
 const { Registry } = require("../src/core/registry");
 
 async function fixture() {
-  const png = fs.readFileSync(
-    path.join(__dirname, "../assets/quanxi/menu.png"),
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=",
+    "base64",
   );
   const requests = [];
   const server = http.createServer(async (req, res) => {

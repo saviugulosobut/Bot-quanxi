@@ -197,7 +197,9 @@ class WhatsAppClient extends EventEmitter {
       if (options.sendMediaAsSticker && value.mimetype !== "image/webp")
         bytes = await require("../systems/media").convert(bytes, "webp", {
           animated: value.mimetype.startsWith("video/"),
-          filter: "fps=12,scale=512:512:force_original_aspect_ratio=decrease",
+          filter: value.mimetype.startsWith("video/")
+            ? "fps=12,scale=512:512:force_original_aspect_ratio=decrease"
+            : "scale=512:512:force_original_aspect_ratio=decrease",
           max: 1024 * 1024,
         });
       if (this.closed || !this.connected) throw Error("WhatsApp desconectado.");

@@ -1,6 +1,5 @@
 "use strict";
 const { spawn } = require("node:child_process");
-const path = require("node:path");
 const { Readable } = require("node:stream");
 const { createFrameSource } = require("./frame-source");
 const { MessageMedia } = require("../core/whatsapp-values");
@@ -220,9 +219,7 @@ function asset(name) {
   if (!assets.has(name))
     assets.set(
       name,
-      MessageMedia.fromFilePath(
-        path.join(__dirname, "../../assets/quanxi", name + ".png"),
-      ),
+      MessageMedia.fromFilePath(require("./asset-catalog").assetPath(name)),
     );
   return assets.get(name);
 }

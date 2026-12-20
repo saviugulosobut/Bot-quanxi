@@ -241,7 +241,7 @@ const commands = Object.freeze({
     "reply to an image or short video",
   ],
   toimg: ["Converts a sticker's first frame to PNG", "reply to a sticker"],
-  figpack: ["Shows or sends an original artwork sticker", "[1-9]"],
+  figpack: ["Shows or sends a sticker from the image collection", "[1-9]"],
   take: [
     "Changes the pack name and author of a quoted sticker",
     "pack | author",

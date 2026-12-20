@@ -98,3 +98,21 @@ test("converte os identificadores, ignora histórico e preserva mensagem e arte 
   assert.equal(sent[1][2].mediaUploadTimeoutMs, 2000);
   await client.destroy();
 });
+
+test("as imagens recebidas podem ser enviadas com legenda e convertidas em figurinha", async () => {
+  const { client, sock, sent } = fixture({ registered: true });
+  await client.initialize();
+  sock.ev.emit("connection.update", { connection: "open" });
+  const { asset } = require("../src/systems/media");
+  const original = asset("menu");
+  await client.sendMessage("15550000002@c.us", original, { caption: "menu" });
+  assert.equal(sent[0][1].mimetype, "image/jpeg");
+  assert.deepEqual(sent[0][1].image, Buffer.from(original.data, "base64"));
+  assert.equal(sent[0][1].caption, "menu");
+  await client.sendMessage("15550000002@c.us", asset("figurinhas"), {
+    sendMediaAsSticker: true,
+  });
+  assert.equal(sent[1][1].mimetype, "image/webp");
+  assert.equal(sent[1][1].sticker.subarray(8, 12).toString(), "WEBP");
+  await client.destroy();
+});

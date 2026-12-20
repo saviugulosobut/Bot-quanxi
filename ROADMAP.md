@@ -80,7 +80,13 @@
 | Eventos | Parcialmente concluído | Missões diárias e semanais, contrato diário de raciocínio com 14 cenas e tentativa única, presente mensal, datas e presente anual de aniversário e XP em dobro opcional por grupo no fim de semana. Há feira econômica, temporada mensal de jogos e festival coletivo opcional; faltam mais eventos. |
 
 <!-- /coderabbit-ai-generated:v1 -->
-| Identidade visual | Parcialmente concluído | Nove composições locais, incluindo artes próprias para RPG e medidores; menus longos são paginados. Mais variações visuais podem ser acrescentadas. |
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:c685710818371c23170284e3dbf2e73c44f9cfcff6b3ec61a2a99fa51bdf56cd -->
+
+| Identidade visual | Atualizada | Seis imagens fornecidas pelo usuário são usadas nos menus, perfil, figurinhas e mensagens de grupo; menus longos continuam paginados. |
+
+<!-- /coderabbit-ai-generated:v1 -->
 | Proteção de casamento e permissões | Concluído nos testes locais | Banco e roteador protegem o bot contra casamento e exigem consentimento. Identidade privada e LID são verificados, e a lista de VIPs exige conversa privada. Falta verificar interações numa conta real. |
 | Lembretes | Parcialmente concluído | Criação, lista, cancelamento, reagendamento, privacidade de participantes e recuperação de envio sem confirmação estão cobertos por testes locais. Entrega real e reconexão pareada ainda dependem de uma conta. |
 | Backup e restauração | Parcialmente concluído | Cópias consistentes, validação de esquema, chaves e geração de IDs, e testes de proteções de identidade, extrato, conquistas e temporada em uma cópia antes da substituição. Restauração e migração foram verificadas localmente; operação real ainda depende da instalação. |
