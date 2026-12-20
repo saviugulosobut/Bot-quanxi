@@ -13,7 +13,15 @@ module.exports = (reg) => {
       "Roleta-russa de 6 rodadas: se a bala sair, você fica 5 minutos sem falar",
     run: async (c) => {
       const en = c.language === "en";
-      const result = roulette.pull(c.chatId, c.actor);
+      // Com banco, o tambor é global e persistente: a rodada não depende de
+      // quem puxa. Sem banco (só em testes antigos) usa o tambor individual.
+      // c.messageId é opcional; quando existe, repetir a mesma mensagem não
+      // avança o tambor.
+      const result = c.store
+        ? roulette.pullGlobal(c.store, {
+            requestId: c.messageId ? `roleta:${c.messageId}` : undefined,
+          })
+        : roulette.pull(c.chatId, c.actor);
       const header = `🔫 ${en ? "Round" : "Rodada"} ${result.round}/${roulette.ROUNDS}`;
       const spin = result.fresh
         ? en
@@ -38,7 +46,7 @@ module.exports = (reg) => {
             ? "The bullet fired, but the owner is immune."
             : "A bala saiu, mas o dono é imune."
         }`;
-      roulette.mute(c.chatId, c.actor);
+      if (!result.repeated) roulette.mute(c.chatId, c.actor);
       return `${header}\n${spin}💥 BANG! ${
         en
           ? "Silenced for 5 minutes. Messages sent in that time will be deleted."
