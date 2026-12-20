@@ -1,7 +1,8 @@
 "use strict";
 const { Registry } = require("./registry");
 const { asset } = require("../systems/media");
-const { categoryLabel, categoryIcon } = require("./language");
+const { categoryLabel } = require("./language");
+const { categoryMenu } = require("./menu-style");
 const { paginate } = require("./pagination");
 const { sectionFor } = require("./menu-sections");
 const menus = require("./menus.json");
@@ -46,6 +47,7 @@ const modules = [
   "community",
   "providers",
   "youtube",
+  "roulette",
   "group-activity",
   "group-settings",
   "group-messages",
@@ -147,6 +149,7 @@ function buildRegistry() {
           menudono: ["limparhistorico"],
           menumedidores: ["medidores", "rankmedidor", "disputamedidor"],
           menujogos: [
+            "roleta",
             "duelo",
             "jogoatual",
             "resultadojogo",
@@ -317,7 +320,11 @@ function buildRegistry() {
           if (!blocks.has(title)) blocks.set(title, []);
           blocks
             .get(title)
-            .push(registry.format(command, c.prefix, c.language));
+            .push(
+              registry.format(command, c.prefix, c.language, {
+                aliases: false,
+              }),
+            );
         }
         const tips = {
           menumedidores: `Nenhum laudo: cada resultado é sorteado. Explore com ${c.prefix}medidores.`,
@@ -339,37 +346,53 @@ function buildRegistry() {
           menugrupo:
             "Administrative preferences are stored separately for each group.",
         };
-        const intro = english
-          ? englishTips[name] ||
-            `Choose your next action from ${categoryLabel(category, "en").toLowerCase()}.`
-          : tips[name] ||
-            `Abra o arquivo de ${category.toLowerCase()} e escolha sua próxima ação.`;
-        const icon = categoryIcon(category);
-        const content = `「 ⚔️ ${icon} ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}\n${english ? "Some descriptions and replies remain in Portuguese.\n" : ""}━━━━━━━━━━━━━━━━━━\n${[...blocks].map(([title, rows]) => title + "\n" + rows.join("\n")).join("\n\n")}\n━━━━━━━━━━━━━━━━━━\n💡 ${english ? "Tip" : "Dica"}: ${c.prefix}ajuda ${selected[0]?.name || "menu"}\n${english ? "_The fog waits._" : "_A névoa espera._"}`;
+        const menu = categoryMenu({
+          name,
+          category,
+          language: c.language,
+          prefix: c.prefix,
+          blocks,
+          count: selected.length,
+          note: (english ? englishTips : tips)[name],
+          example: selected[0]?.name,
+        });
+        // A legenda da imagem leva a abertura; o corpo segue em páginas.
+        let sentArt = false,
+          caption = "";
         if (art && c.client) {
-          const caption =
-            content.length <= 1024
-              ? content
-              : `「 ⚔️ ${icon} ${categoryLabel(category, c.language).toUpperCase()} 」\n${intro}`;
+          caption =
+            menu.full.length <= 1024
+              ? menu.full
+              : `${menu.head}\n${menu.summary} ↓`;
           try {
             await c.client.sendMessage(c.chatId, asset(art), {
               caption,
-              mediaUploadTimeoutMs: 2000,
+              mediaUploadTimeoutMs: 6000,
             });
-            if (caption === content) return;
+            sentArt = true;
           } catch {
             /* The text menu remains available if the image fails. */
           }
         }
-        const pages = paginate(content);
-        if (c.message && pages.length > 1) {
-          for (const [i, page] of pages.entries())
+        if (sentArt) {
+          if (caption === menu.full) return;
+          const rest = paginate(menu.body);
+          if (!c.message) return menu.body;
+          for (const [i, page] of rest.entries())
             await c.message.reply(
-              `「 ⚔️ ${english ? "PAGE" : "PÁGINA"} ${i + 1}/${pages.length} 」\n${page}`,
+              `「 ${menu.icon} ${menu.title} · ${i + 1}/${rest.length} 」\n${page}`,
             );
           return;
         }
-        return content;
+        const pages = paginate(menu.full);
+        if (c.message && pages.length > 1) {
+          for (const [i, page] of pages.entries())
+            await c.message.reply(
+              `「 ${menu.icon} ${menu.title} · ${i + 1}/${pages.length} 」\n${page}`,
+            );
+          return;
+        }
+        return menu.full;
       },
     });
   return registry;
