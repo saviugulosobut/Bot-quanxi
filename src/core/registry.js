@@ -149,7 +149,7 @@ class Registry {
   categories() {
     return [...new Set([...this.commands.values()].map((c) => c.category))];
   }
-  format(c, prefix, language = "pt") {
+  format(c, prefix, language = "pt", { aliases: withAliases = true } = {}) {
     const usage = commandUsage(c, language);
     const tags = [];
     if (c.permission) tags.push(permissionLabel(c.permission, language));
@@ -161,7 +161,7 @@ class Registry {
     if (c.primary)
       tags.push(language === "en" ? "primary owner" : "dono principal");
     const labels = tags.map((tag) => ` [${tag}]`).join("");
-    const aliases = c.aliases?.length
+    const aliases = withAliases && c.aliases?.length
       ? ` (aliases: ${c.aliases.map((a) => prefix + a).join(", ")})`
       : "";
     return `${prefix}${c.name}${usage ? " " + usage : ""} — ${commandDescription(c, language)}${labels}${aliases}`;

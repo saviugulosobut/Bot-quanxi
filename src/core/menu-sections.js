@@ -9,6 +9,7 @@ const sections = {
       "forca quiz adivinhar jokenpo dado caraoucoroa velha memoria matematica anagrama palavra stop detetive verdade desafio responder cancelarjogo jogoatual resultadojogo",
     ],
     ["Duelos", "Duels", "duelo aceitarduelo dueloatual jogada encerrarduelo"],
+    ["Roleta-russa", "Russian roulette", "roleta"],
     [
       "Batalha naval",
       "Naval battle",
