@@ -21,6 +21,26 @@ function createModeration({
     )
       return false;
     const scope = message.from;
+    // Roleta-russa: quem levou o tiro tem as mensagens apagadas por 5 minutos.
+    const roulette = require("../systems/roulette");
+    if (roulette.hasMutes(scope)) {
+      const who = await phoneId(client, message.author, { isActive });
+      if (!isActive()) return true;
+      if (
+        who &&
+        who !== ownerId &&
+        who !== botId &&
+        roulette.isMuted(scope, who)
+      ) {
+        try {
+          await message.delete(true);
+        } catch {
+          /* sem permissão para apagar: a mensagem segue o fluxo normal */
+          return false;
+        }
+        return true;
+      }
+    }
     const link = store.setting(scope, "antilink") === "on",
       flood = store.setting(scope, "antiflood") === "on",
       words = store.setting(scope, "antipalavrao") === "on";

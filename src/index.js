@@ -155,6 +155,10 @@ async function main() {
               ),
           );
           logger.info("⚔️ QUANXI BOT conectado.");
+          if (!require("./systems/gemini").available())
+            logger.info(
+              "💬 GEMINI_API_KEY ausente no .env: a Quanxi não responderá quando chamada pelo nome.",
+            );
         } catch (e) {
           console.error("⚠️ Identidade:", e.message);
           void stop(1);
