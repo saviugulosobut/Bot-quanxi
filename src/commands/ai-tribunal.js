@@ -12,7 +12,7 @@ const SENTENCES = {
   absolvicao: "absolvição: o réu está livre",
   repreensao: "repreensão formal, sem outras consequências",
   advertencia: "advertência registrada no grupo",
-  multa: "multa em lâminas fictícias",
+  multa: "multa em lâminas",
   ban: "remoção do grupo",
 };
 
@@ -74,7 +74,7 @@ async function identity(c, raw, label) {
 function sentenceLine(state) {
   const v = state.verdict;
   if (v.sentence === "multa")
-    return `multa de ${v.fineApplied} lâmina(s) fictícia(s)${v.fineApplied < v.fine ? " (a carteira não cobria tudo)" : ""}`;
+    return `multa de ${v.fineApplied} lâmina(s)${v.fineApplied < v.fine ? " (a carteira não cobria tudo)" : ""}`;
   if (v.sentence !== "ban") return SENTENCES[v.sentence];
   if (state.banState === "scheduled")
     return "REMOÇÃO em 60 segundos, salvo recurso ou perdão de um administrador";
@@ -454,7 +454,7 @@ function register(reg) {
       const who = await identity(c, raw, "Participante");
       await reply(
         c.message,
-        `📁 FICHA CRIMINAL · ${who.label}\nCondenações: ${r.convictions} · Absolvições: ${r.acquittals}\nMultas pagas: ${r.fines} lâmina(s) fictícia(s) · Remoções recomendadas: ${r.bans}\nPerfil: ${profile}`,
+        `📁 FICHA CRIMINAL · ${who.label}\nCondenações: ${r.convictions} · Absolvições: ${r.acquittals}\nMultas pagas: ${r.fines} lâmina(s) · Remoções recomendadas: ${r.bans}\nPerfil: ${profile}`,
         undefined,
         { mentions: who.mention ? [who.mention] : [] },
       );
@@ -540,7 +540,7 @@ ${p}${N.fichacriminal} [@pessoa] — ficha criminal
 ${p}${N.ranktribunal} — condenados e absolvidos
 🛡️ Admins: ${p}${N.executarsentenca}, ${p}${N.perdoar}, ${p}${N.tribunalconfig}
 ━━━━━━━━━━━━━━━━━━
-_Sem texto, ${p}tribunal abre o tribunal fictício de 3 a 12 pessoas._`;
+_Sem texto, ${p}tribunal abre o tribunal de 3 a 12 pessoas._`;
       await sendArt(c, "menu", text);
     }),
   });
