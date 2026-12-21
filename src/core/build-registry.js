@@ -55,11 +55,13 @@ const modules = [
   "internet",
   "downloads",
   "ytdlp",
+  "ai-memory",
   "sticker-extras",
   "owner-ops",
   "image-tools",
 ];
 const menuInfo = {
+  menuia: ["Inteligência artificial", "menu"],
   menufig: ["Figurinhas", "figurinhas", ["figmenu", "figurinha"]],
   menuyt: ["YouTube", "menu"],
   menupesquisa: ["Pesquisa", "perfil"],
@@ -80,6 +82,29 @@ const menuInfo = {
   menutexto: ["Textos", "perfil"],
   menudono: ["Dono", "dono", ["menuadminowner"]],
   menuoutros: ["Outros", "menu"],
+};
+// Frases que o menu de IA mostra como exemplos de pedido em linguagem natural.
+const NATURAL = {
+  pt: [
+    '• quanxi, salve meu nome como Denji',
+    '• quanxi, lembre que eu gosto de café sem açúcar',
+    '• quanxi, esqueça tudo sobre mim',
+    '• quanxi, pesquise o resultado do jogo de ontem',
+    '• quanxi, quantas pessoas tem no grupo? · quem são os admins?',
+    '🔐 Dono: defina o nome de @pessoa como joaotwink',
+    '🔐 Dono: bane o joaotwink · promova o Denji · mude o nome do grupo para Família · feche o grupo',
+    '⚠️ Banir, promover e rebaixar pedem que o dono responda "confirmar" em até 60 segundos.',
+  ],
+  en: [
+    '• quanxi, save my name as Denji',
+    '• quanxi, remember that I like coffee without sugar',
+    '• quanxi, forget everything about me',
+    "• quanxi, search for yesterday's match result",
+    '• quanxi, how many people are in the group? · who are the admins?',
+    '🔐 Owner: set the name of @person to joaotwink',
+    '🔐 Owner: ban joaotwink · promote Denji · rename the group to Family · close the group',
+    '⚠️ Ban, promote and demote need the owner to reply "confirmar" within 60 seconds.',
+  ],
 };
 function buildRegistry() {
   const registry = new Registry();
@@ -106,6 +131,15 @@ function buildRegistry() {
             ),
           );
         const related = {
+          menuia: [
+            "conversa",
+            "falarquanxi",
+            "meunome",
+            "memorias",
+            "esquecer",
+            "tribunal",
+            "menutribunal",
+          ],
           menuyt: ["ytaudio", "ytvideo", "ytinfo"],
           menudown: ["ytaudio", "ytvideo", "ytinfo"],
           menugrupo: [
@@ -329,6 +363,13 @@ function buildRegistry() {
               }),
             );
         }
+        if (name === "menuia")
+          blocks.set(
+            english
+              ? '💬 In plain language (start with "quanxi,")'
+              : '💬 Em linguagem natural (comece com "quanxi,")',
+            english ? NATURAL.en : NATURAL.pt,
+          );
         const tips = {
           menumedidores: `Nenhum laudo: cada resultado é sorteado. Explore com ${c.prefix}medidores.`,
           menuadmin:
@@ -340,6 +381,8 @@ function buildRegistry() {
             "Downloads usam o yt-dlp e dependem do que a plataforma libera.",
           menugrupo:
             "As preferências administrativas são individuais por grupo.",
+          menuia:
+            "Nomes e memórias são seus: você pode apagar tudo quando quiser. Pesquisa na web só funciona se o dono configurar um provedor.",
         };
         const englishTips = {
           menumedidores: `Results are random. Explore with ${c.prefix}medidores.`,
@@ -352,6 +395,8 @@ function buildRegistry() {
             "Downloads use yt-dlp and depend on what the platform allows.",
           menugrupo:
             "Administrative preferences are stored separately for each group.",
+          menuia:
+            "Names and memories are yours: you can erase everything any time. Web search only works if the owner configures a provider.",
         };
         const menu = categoryMenu({
           name,
