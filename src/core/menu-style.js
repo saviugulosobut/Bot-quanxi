@@ -10,6 +10,10 @@ const CAPTION_LIMIT = 1024;
 // Agrupamento do menu principal (nomes dos comandos de menu).
 const GROUPS = [
   [
+    ["🤖 Inteligência artificial", "🤖 Artificial intelligence"],
+    ["menuia"],
+  ],
+  [
     ["✨ Diversão e social", "✨ Fun and social"],
     ["menujogos", "menudiv", "menuzoeira", "menumedidores", "menuamor"],
   ],
@@ -42,13 +46,17 @@ const GROUPS = [
 
 // Frase de abertura de cada menu: [português, inglês].
 const TAGLINES = {
+  menuia: [
+    "Converse com a Quanxi, guarde memórias e peça tudo em linguagem natural.",
+    "Talk to Quanxi, keep memories and ask for anything in plain language.",
+  ],
   menufig: [
     "Transforme imagens, vídeos e texto em figurinhas.",
     "Turn images, videos and text into stickers.",
   ],
   menuyt: [
-    "Busque vídeos, músicas e playlists sem sair do chat.",
-    "Find videos, music and playlists without leaving the chat.",
+    "Busque e baixe áudio e vídeo sem sair do chat.",
+    "Search and download audio and video without leaving the chat.",
   ],
   menupesquisa: [
     "Pergunte ao mundo: wiki, clima, notícias, filmes e mais.",
@@ -63,8 +71,8 @@ const TAGLINES = {
     "Look after the group: welcomes, polls, raffles and activity.",
   ],
   menuamor: [
-    "Casais, crushes e flertes fictícios, sempre com consentimento.",
-    "Fictional couples, crushes and flirting, always with consent.",
+    "Casais, crushes e flertes, sempre com consentimento.",
+    "Couples, crushes and flirting, always with consent.",
   ],
   menujogos: [
     "Duelos, quizzes e mesas em grupo. Quem leva a vitória hoje?",
@@ -75,8 +83,8 @@ const TAGLINES = {
     "Pure fun: profiles, rankings, quotes and stories.",
   ],
   menueco: [
-    "Lâminas, loja, mercado e golpes de sorte. Dinheiro 100% fictício.",
-    "Blades, shop, market and lucky breaks. 100% fictional money.",
+    "Lâminas, loja, mercado e golpes de sorte.",
+    "Blades, shop, market and lucky breaks.",
   ],
   menurpg: [
     "Classes, combates, masmorras e guildas na névoa.",
@@ -95,8 +103,8 @@ const TAGLINES = {
     "Reminders, QR codes, calculator and other handy tools.",
   ],
   menudown: [
-    "Links oficiais e downloads autorizados.",
-    "Official links and authorized downloads.",
+    "Downloads com yt-dlp e links oficiais.",
+    "Downloads with yt-dlp and official links.",
   ],
   menunet: [
     "IP, DNS, whois e consultas de rede.",
