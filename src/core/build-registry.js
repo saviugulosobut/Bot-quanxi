@@ -54,6 +54,7 @@ const modules = [
   "reputation",
   "internet",
   "downloads",
+  "ytdlp",
   "sticker-extras",
   "owner-ops",
   "image-tools",
@@ -105,6 +106,8 @@ function buildRegistry() {
             ),
           );
         const related = {
+          menuyt: ["ytaudio", "ytvideo", "ytinfo"],
+          menudown: ["ytaudio", "ytvideo", "ytinfo"],
           menugrupo: [
             "configgrupo",
             "eventos",
@@ -146,7 +149,7 @@ function buildRegistry() {
             "semprefixo",
             "falarquanxi",
           ],
-          menudono: ["limparhistorico"],
+          menudono: ["limparhistorico", "ytdoctor"],
           menumedidores: ["medidores", "rankmedidor", "disputamedidor"],
           menujogos: [
             "roleta",
@@ -330,19 +333,23 @@ function buildRegistry() {
           menumedidores: `Nenhum laudo: cada resultado é sorteado. Explore com ${c.prefix}medidores.`,
           menuadmin:
             "Confira a função do bot e confirme as ações que alteram o grupo.",
-          menuamor: "Relacionamentos são fictícios e exigem aceitação.",
+          menuamor: "Relacionamentos exigem aceitação de quem recebe o pedido.",
           menuyt:
-            "As buscas usam a API do YouTube. Downloads dependem da plataforma.",
+            "Buscas usam o yt-dlp. Downloads dependem do que a plataforma libera.",
+          menudown:
+            "Downloads usam o yt-dlp e dependem do que a plataforma libera.",
           menugrupo:
             "As preferências administrativas são individuais por grupo.",
         };
         const englishTips = {
-          menumedidores: `Results are fictional and random. Explore with ${c.prefix}medidores.`,
+          menumedidores: `Results are random. Explore with ${c.prefix}medidores.`,
           menuadmin:
             "Check the bot's role and confirm actions that change the group.",
-          menuamor: "Relationships are fictional and require consent.",
+          menuamor: "Relationships require the recipient's acceptance.",
           menuyt:
-            "Search uses the YouTube API. Downloads depend on the platform.",
+            "Search uses yt-dlp. Downloads depend on what the platform allows.",
+          menudown:
+            "Downloads use yt-dlp and depend on what the platform allows.",
           menugrupo:
             "Administrative preferences are stored separately for each group.",
         };
