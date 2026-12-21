@@ -1,6 +1,5 @@
 "use strict";
-
-// These labels only organize registered commands; they never add commands.
+// Rótulos que só organizam os comandos registrados; nunca adicionam comandos.
 const sections = {
   menujogos: [
     [
@@ -51,8 +50,8 @@ const sections = {
       "detetivegrupo entrardetetive iniciardetetive casoatual pistadetetive acusardetetive assumirdetetive passardetetive fechardetetive",
     ],
     [
-      "Tribunal fictício",
-      "Fictional tribunal",
+      "Tribunal",
+      "Tribunal",
       "tribunal entrartribunal iniciartribunal tribunalatual falatribunal assumirtribunal passartribunal votartribunal finalizartribunal fechartribunal",
     ],
     [

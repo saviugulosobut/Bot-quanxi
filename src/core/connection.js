@@ -5,6 +5,10 @@ function createConnection({
   configure,
   onError = () => {},
   delay = 10000,
+  // Teto da espera entre tentativas. Igual a `delay` (padrão) mantém a espera
+  // fixa; maior que `delay` dobra a espera a cada falha seguida até o teto e
+  // volta ao início quando a conexão fica pronta.
+  maxDelay = delay,
   deadline = 100000,
   stopWaitMs = 2000,
   timers = globalThis,
@@ -14,7 +18,13 @@ function createConnection({
     watchdog,
     closing,
     initialization,
+    failures = 0,
     stopped = false;
+  function nextDelay() {
+    const wait = Math.min(maxDelay, delay * 2 ** Math.min(failures, 10));
+    failures++;
+    return wait;
+  }
   function clear() {
     timers.clearTimeout(retry);
     timers.clearTimeout(watchdog);
@@ -96,7 +106,7 @@ function createConnection({
           schedule(client);
         }
       }
-    }, delay);
+    }, nextDelay());
   }
   function start() {
     if (stopped || current || closing || retry) return;
@@ -127,7 +137,10 @@ function createConnection({
       schedule(client, new Error("Falha na autenticação.")),
     );
     client.on("pairing", () => timers.clearTimeout(watchdog));
-    client.on("ready", () => timers.clearTimeout(watchdog));
+    client.on("ready", () => {
+      failures = 0;
+      timers.clearTimeout(watchdog);
+    });
     watchdog = timers.setTimeout(
       () =>
         schedule(
