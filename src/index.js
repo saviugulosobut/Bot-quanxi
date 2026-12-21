@@ -5,6 +5,8 @@ const path = require("node:path");
 const { WhatsAppClient } = require("./core/whatsapp-client");
 const { Store } = require("./database/store");
 const { applyRestore, queueRestore } = require("./database/recovery");
+const { runMigrations, checkIntegrity } = require("./database/migrations");
+const { acquire: acquireLock } = require("./core/instance-lock");
 const { buildRegistry } = require("./core/build-registry");
 const { createRouter, phoneId } = require("./core/router");
 const { createConversation } = require("./core/conversation");
@@ -22,14 +24,27 @@ const { startSettlement } = require("./systems/market");
 async function main() {
   process.umask(0o077);
   const root = path.resolve(process.env.DATA_DIR || "./data");
+  fs.mkdirSync(root, { recursive: true, mode: 0o700 });
+  // Uma só instância por pasta de dados: duas sobre a mesma sessão do WhatsApp
+  // ou o mesmo banco podem corromper ambos.
+  const lock = acquireLock(root);
+  process.on("exit", () => lock.release());
   const auth = path.join(root, "whatsapp-session"),
     database = path.join(root, "quanxi.sqlite");
   fs.mkdirSync(auth, { recursive: true, mode: 0o700 });
   const backupDir = path.join(root, "backups"),
     logger = createLogger(root);
   if (await applyRestore(root, database)) logger.info("⚔️ Backup restaurado.");
-  const store = new Store(database),
-    registry = buildRegistry();
+  const store = new Store(database);
+  // Nada é apagado: se o arquivo estiver danificado, o bot não sobe e aponta
+  // os backups. As migrações fazem backup antes de alterar o banco.
+  const integrity = checkIntegrity(store);
+  if (!integrity.ok)
+    throw new Error(
+      `Banco de dados com problemas (${integrity.detail}). Nada foi apagado; restaure um backup de ${backupDir}.`,
+    );
+  await runMigrations(store, { backupDir, logger });
+  const registry = buildRegistry();
   const ownerDigits = (process.env.OWNER_NUMBER || "13433371658").replace(
     /\D/g,
     "",
@@ -49,6 +64,8 @@ async function main() {
     deliveryShutdown = Promise.resolve();
   const processing = createInFlight();
   const connection = createConnection({
+    // Espera entre reconexões: 10 s na primeira falha, dobrando até 5 min.
+    maxDelay: 300000,
     makeClient(signal) {
       return new WhatsAppClient({ authPath: auth, phone: botDigits, signal });
     },
@@ -159,6 +176,10 @@ async function main() {
             logger.info(
               "💬 GEMINI_API_KEY ausente no .env: a Quanxi não responderá quando chamada pelo nome.",
             );
+          if (!require("./research/search").configured())
+            logger.info(
+              "🔎 Pesquisa na web desligada: defina SEARCH_PROVIDER (brave, tavily ou searxng) e a chave correspondente no .env.",
+            );
         } catch (e) {
           console.error("⚠️ Identidade:", e.message);
           void stop(1);
@@ -218,6 +239,7 @@ async function main() {
           .then(() => store.close())
           .catch((e) => logger.error("Fechamento do banco: " + e.name));
       } else store.close();
+      lock.release();
       process.exitCode = result.settled ? code : 1;
     })());
   }

@@ -172,6 +172,7 @@ module.exports = {
   MUTE_MS,
   pull,
   pullGlobal,
+  migrate: ensureTables,
   mute,
   hasMutes,
   isMuted,
