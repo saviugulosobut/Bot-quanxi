@@ -296,7 +296,8 @@ function createConversation({
       ];
       let answer;
       try {
-        // Ferramentas de identidade e de grupo: só quando a mensagem sugere.
+        // Memória relevante e ferramentas (nomes, grupo, memória, pesquisa):
+        // só entram quando a mensagem sugere ou há memória útil.
         let tooling = null;
         try {
           tooling = await prepareTools({
@@ -307,19 +308,18 @@ function createConversation({
           tooling = null;
         }
         if (!isActive()) return true;
-        if (tooling) {
+        const system = `${systemFor(new Date(now()))}${tooling?.system ? `\n${tooling.system}` : ""}`;
+        if (tooling?.declarations?.length) {
           const out = await generateTools({
-            system: `${systemFor(new Date(now()))}\n${tooling.system}`,
+            system,
             turns,
             declarations: tooling.declarations,
             execute: tooling.execute,
+            maxSteps: tooling.maxSteps,
           });
           answer = sanitize(out.text || identityAi.summarize(out.calls), 800);
         } else {
-          answer = sanitize(
-            await generate({ system: systemFor(new Date(now())), turns }),
-            800,
-          );
+          answer = sanitize(await generate({ system, turns }), 800);
         }
       } catch (error) {
         if (error?.code === "BUSY")
