@@ -1,6 +1,7 @@
 "use strict";
 const english = Object.freeze({
   Geral: "General",
+  "Inteligência artificial": "Artificial intelligence",
   Figurinhas: "Stickers",
   YouTube: "YouTube",
   Pesquisa: "Search",
@@ -27,6 +28,7 @@ function categoryLabel(category, language) {
 }
 const icons = Object.freeze({
   Geral: "🧭",
+  "Inteligência artificial": "🤖",
   Figurinhas: "🎨",
   YouTube: "🎬",
   Pesquisa: "🔎",
