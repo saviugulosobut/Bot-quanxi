@@ -36,7 +36,7 @@ module.exports = (reg) => {
           self: "Choose another person.",
           married: "One of you is already married in this group.",
           "no proposal": "You have no pending proposal.",
-          single: "You are not in a fictional marriage in this group.",
+          single: "You are not married in this group.",
         }[e.message] || "Could not complete the operation."
       );
     return (
@@ -47,7 +47,7 @@ module.exports = (reg) => {
         self: "Escolha outra pessoa.",
         married: "Uma das pessoas já está casada neste grupo.",
         "no proposal": "Você não tem pedido pendente.",
-        single: "Você não está em um casamento fictício neste grupo.",
+        single: "Você não está casado(a) neste grupo.",
       }[e.message] || "Não foi possível concluir a operação."
     );
   };
@@ -55,7 +55,7 @@ module.exports = (reg) => {
     name: "casar",
     aliases: ["pedido"],
     usage: "@pessoa",
-    description: "Envia pedido fictício de casamento",
+    description: "Envia pedido de casamento",
     run: async (c) => {
       const english = c.language === "en";
       const invalid = singleMentionError(c);
@@ -86,8 +86,8 @@ module.exports = (reg) => {
       const recipient = identity(c, c.message.mentionedIds[0], target, label);
       await c.message.reply(
         english
-          ? `💍 Fictional proposal\nFrom: ${sender.label}\nTo: ${recipient.label}\nUse ${c.prefix}aceitar or ${c.prefix}recusar within 24 hours.`
-          : `💍 Pedido fictício\nDe: ${sender.label}\nPara: ${recipient.label}\nUse ${c.prefix}aceitar ou ${c.prefix}recusar em até 24 horas.`,
+          ? `💍 Marriage proposal\nFrom: ${sender.label}\nTo: ${recipient.label}\nUse ${c.prefix}aceitar or ${c.prefix}recusar within 24 hours.`
+          : `💍 Pedido de casamento\nDe: ${sender.label}\nPara: ${recipient.label}\nUse ${c.prefix}aceitar ou ${c.prefix}recusar em até 24 horas.`,
         undefined,
         { mentions: [sender.mention, recipient.mention].filter(Boolean) },
       );
@@ -216,15 +216,15 @@ module.exports = (reg) => {
   });
   add({
     name: "aceitar",
-    description: "Aceita seu pedido fictício pendente",
+    description: "Aceita seu pedido pendente",
     run: async (c) => {
       if (c.args?.length) return `Use ${c.prefix}aceitar.`;
       const english = c.language === "en";
       try {
         c.store.respond(c.chatId, c.actor, true);
         return english
-          ? "💍 Proposal accepted. Fictional marriage registered in this group."
-          : "💍 Pedido aceito. Casamento fictício registrado neste grupo.";
+          ? "💍 Proposal accepted. Marriage registered in this group."
+          : "💍 Pedido aceito. Casamento registrado neste grupo.";
       } catch (e) {
         return error(e, english);
       }
@@ -232,7 +232,7 @@ module.exports = (reg) => {
   });
   add({
     name: "recusar",
-    description: "Recusa seu pedido fictício pendente",
+    description: "Recusa seu pedido pendente",
     run: async (c) => {
       if (c.args?.length) return `Use ${c.prefix}recusar.`;
       const english = c.language === "en";
@@ -246,15 +246,13 @@ module.exports = (reg) => {
   });
   add({
     name: "divorciar",
-    description: "Encerra seu casamento fictício",
+    description: "Encerra seu casamento",
     run: async (c) => {
       if (c.args?.length) return `Use ${c.prefix}divorciar.`;
       const english = c.language === "en";
       try {
         c.store.divorce(c.chatId, c.actor);
-        return english
-          ? "Fictional marriage ended."
-          : "Casamento fictício encerrado.";
+        return english ? "Marriage ended." : "Casamento encerrado.";
       } catch (e) {
         return error(e, english);
       }
@@ -262,21 +260,21 @@ module.exports = (reg) => {
   });
   add({
     name: "casal",
-    description: "Mostra seu casamento fictício neste grupo",
+    description: "Mostra seu casamento neste grupo",
     run: async (c) => {
       const english = c.language === "en";
       const p = c.store.partner(c.chatId, c.actor);
       if (!p)
         return english
-          ? "You are not in a fictional marriage in this group."
-          : "Você não está em um casamento fictício neste grupo.";
+          ? "You are not married in this group."
+          : "Você não está casado(a) neste grupo.";
       const identities = await require("../core/privacy").publicGroupMembers(
         c,
         [p.a, p.b],
         english ? "Participant unavailable" : "Participante indisponível",
       );
       const text =
-        (english ? "💍 Fictional couple: " : "💍 Casal fictício: ") +
+        (english ? "💍 Couple: " : "💍 Casal: ") +
         identities.map((i) => i.label).join(english ? " and " : " e ") +
         ".";
       const mentions = identities.map((i) => i.mention).filter(Boolean);
