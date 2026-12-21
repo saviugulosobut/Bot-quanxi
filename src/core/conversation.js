@@ -3,6 +3,8 @@
 // Encaminha comandos reconhecidos ao roteador ou responde em conversa.
 const gemini = require("../systems/gemini");
 const identityAi = require("../identity/chat");
+const confirmations = require("../admin/confirmations");
+const { runConfirmed } = require("../admin/confirm");
 const { phoneId } = require("./router");
 
 // Palavras comuns demais para virarem comando por acidente.
@@ -143,6 +145,7 @@ function createConversation({
   generate = gemini.generateText,
   generateTools = gemini.generateWithTools,
   prepareTools = identityAi.prepare,
+  runConfirmation = runConfirmed,
   available = gemini.available,
 }) {
   const history = new Map();
@@ -150,6 +153,7 @@ function createConversation({
   const chatHits = new Map();
   const seen = new Set();
   const lastFailure = new Map();
+  const botIds = () => [botId, botRawId, client?.info?.lid].filter(Boolean);
 
   async function quotedText(message) {
     if (!message.hasQuotedMsg) return "";
@@ -221,6 +225,23 @@ function createConversation({
       const body = message.body.trim();
       if (!body || body.length > 2000 || body.startsWith(prefix)) return false;
 
+      // 0) Confirmação de ação administrativa pedida em linguagem natural.
+      // Só vale a palavra exata, de quem pediu, dentro de 60 segundos.
+      const word = group ? /^(confirmar|confirmo|cancelar)$/i.exec(body)?.[1] : null;
+      if (word && confirmations.any(message.from, now())) {
+        const who = await phoneId(client, message.author, { isActive });
+        if (who && isActive()) {
+          const out = await runConfirmation({
+            client, store, message, actor: who, ownerId, botIds: botIds(), isActive,
+            cancel: word.toLowerCase() === "cancelar", now: now(),
+          });
+          if (out) {
+            await message.reply(out);
+            return true;
+          }
+        }
+      }
+
       // 1) Comando sem prefixo.
       const first = /^(\S+)/.exec(body)[1].toLowerCase();
       const bareOn =
@@ -275,11 +296,12 @@ function createConversation({
       ];
       let answer;
       try {
-        // Ferramentas de identidade: só quando a mensagem sugere nomes/apelidos.
+        // Ferramentas de identidade e de grupo: só quando a mensagem sugere.
         let tooling = null;
         try {
           tooling = await prepareTools({
-            client, store, message, group, actor, ownerId, botId, text, isActive,
+            client, store, message, group, actor, ownerId, botId,
+            botIds: botIds(), text, isActive,
           });
         } catch {
           tooling = null;
