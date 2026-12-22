@@ -3,6 +3,7 @@
 // Gemini e usam as mesmas regras do backend (src/ai/memory e src/identity).
 const memory = require("../ai/memory");
 const ids = require("../identity/identities");
+const archive = require("../archive/daily-log");
 
 const isGroup = (c) => String(c.chatId || "").endsWith("@g.us");
 const identityContext = (c) =>
@@ -30,13 +31,14 @@ module.exports = (reg) => {
     name: "esquecer",
     usage: "id|tudo",
     required: true,
-    description: "Apaga uma memória sua pelo id, ou todas",
+    description: "Apaga uma memória sua pelo id, ou tudo (memórias e suas mensagens no registro dos grupos)",
     run: async (c) => {
       if (c.args.length !== 1) return `Use ${c.prefix}esquecer id ou ${c.prefix}esquecer tudo.`;
       const ctx = { actor: c.actor, chatId: c.chatId, isGroup: isGroup(c), isOwner: false };
       if (c.args[0].toLowerCase() === "tudo") {
         const { removed } = memory.forgetAll(c.store, ctx);
-        return `🧹 ${removed} memória(s) pessoal(is) apagada(s).`;
+        const logged = await archive.purgeActor(archive.defaultRoot(), c.actor);
+        return `🧹 ${removed} memória(s) pessoal(is) e ${logged} mensagem(ns) do registro dos grupos apagada(s).`;
       }
       try {
         memory.forget(c.store, ctx, { id: c.args[0] });
@@ -67,4 +69,6 @@ module.exports = (reg) => {
       }
     },
   });
+  // Registro diário de mensagens (só proprietário): !registro, !resumodia, !exportarregistro.
+  require("./archive")(reg);
 };
