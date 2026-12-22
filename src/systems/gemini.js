@@ -188,18 +188,25 @@ async function generateJson({
   return parseJsonText(text);
 }
 
+// Regras que valem sobre qualquer instrução de estilo anterior.
+const STYLE = `Regras que prevalecem sobre as anteriores: não use nenhum emoji.
+Leia gírias, abreviações e erros de digitação pelo sentido, considerando as mensagens anteriores.
+Responda exatamente ao que foi pedido, direto e curto.`;
+const EMOJI =
+  /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}]/gu;
+
 // turns: [{ role: "user" | "model", text }]
 async function generateText({
   system,
   turns,
-  temperature = 0.9,
+  temperature = 0.5,
   maxOutputTokens = 512,
   thinkingBudget = 0,
   timeoutMs = 20000,
   ...rest
 }) {
-  return request({
-    system,
+  const text = await request({
+    system: `${system}\n${STYLE}`,
     contents: turns.map((turn) => ({
       role: turn.role,
       parts: [{ text: turn.text }],
@@ -208,6 +215,7 @@ async function generateText({
     timeoutMs,
     ...rest,
   });
+  return text.replace(EMOJI, "").replace(/ +(?=[.,!?\n]|$)/g, "").trim();
 }
 
 module.exports = { GeminiError, available, generateJson, generateText };
