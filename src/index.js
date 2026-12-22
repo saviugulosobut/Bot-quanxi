@@ -8,6 +8,7 @@ const { applyRestore, queueRestore } = require("./database/recovery");
 const { buildRegistry } = require("./core/build-registry");
 const { createRouter, phoneId } = require("./core/router");
 const { createConversation } = require("./core/conversation");
+const { createAgent } = require("./core/agent");
 const { createModeration } = require("./core/moderation");
 const { createConnection } = require("./core/connection");
 const { drain } = require("./core/drain");
@@ -138,6 +139,15 @@ async function main() {
             logger,
             isActive: active,
           });
+          const agent = createAgent({
+            client,
+            store,
+            ownerId,
+            botId,
+            botRawId,
+            logger,
+            isActive: active,
+          });
           const moderate = createModeration({
             client,
             store,
@@ -149,7 +159,8 @@ async function main() {
             processing
               .run(async () => {
                 if (!active() || (await moderate(m))) return;
-                // Comandos sem prefixo e conversa com a Quanxi passam antes do roteador.
+                // Ordens de admin, depois comandos sem prefixo e conversa.
+                if (await agent(m)) return;
                 if (!(await talk(m))) await route(m);
               })
               .catch((e) =>
