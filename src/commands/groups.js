@@ -10,6 +10,15 @@ function confirmationSyntax(c, name, operation) {
     return `Use ${c.prefix}${name} without extra text.${active ? ` The operation remains pending; use ${c.prefix}cancelar to discard it.` : ""}`;
   return `Use ${c.prefix}${name} sem texto adicional.${active ? ` A operação continua pendente; use ${c.prefix}cancelar para descartá-la.` : ""}`;
 }
+// O WhatsApp devolve um status por participante; "200" significa que aceitou.
+async function changeParticipant(c, method, raw, success) {
+  const result = await c.chat[method]([raw]);
+  const failed = Array.isArray(result)
+    ? result.find((r) => String(r.status) !== "200")
+    : null;
+  if (Array.isArray(result) && result.length && !failed) return success;
+  return `⚠️ O WhatsApp não confirmou a ação${failed ? ` (código ${failed.status})` : ""}. Confira o grupo.`;
+}
 module.exports = (reg) => {
   const add = (d) =>
     reg.add({ ...d, category: "Grupo", permission: d.permission || "grupo" });
@@ -97,7 +106,7 @@ module.exports = (reg) => {
     add({
       name,
       usage: "@pessoa",
-      description: `Solicita ${name === "promote" ? "promoção" : "rebaixamento"} com confirmação`,
+      description: name === "promote" ? "Promove a admin" : "Rebaixa um admin",
       permission: "admin",
       botAdmin: true,
       run: async (c) => {
@@ -118,13 +127,12 @@ module.exports = (reg) => {
           )
         )
           return "Participante não encontrado no grupo.";
-        c.pending.set(`${c.chatId}:${c.actor}`, {
-          type: name,
+        return changeParticipant(
+          c,
+          name === "promote" ? "promoteParticipants" : "demoteParticipants",
           raw,
-          id,
-          expires: Date.now() + 60000,
-        });
-        return `⚠️ Confirme com ${c.prefix}confirmar em 60 segundos ou use ${c.prefix}cancelar.`;
+          name === "promote" ? "⚔️ Promovido." : "⚔️ Rebaixado.",
+        );
       },
     });
   add({
@@ -239,11 +247,11 @@ module.exports = (reg) => {
 
   add({
     name: "kick",
-    aliases: ["ban"],
+    aliases: ["ban", "banir"],
     usage: "@pessoa",
     permission: "admin",
     botAdmin: true,
-    description: "Solicita remoção de um participante com confirmação",
+    description: "Remove um participante na hora",
     run: async (c) => {
       const invalid = singleMentionError(c);
       if (invalid) return invalid;
@@ -261,13 +269,7 @@ module.exports = (reg) => {
         )
       )
         return "Participante não encontrado no grupo.";
-      c.pending.set(`${c.chatId}:${c.actor}`, {
-        type: "kick",
-        raw,
-        id,
-        expires: Date.now() + 60000,
-      });
-      return `⚠️ Confirmar remoção? Use ${c.prefix}confirmar em 60 segundos ou ${c.prefix}cancelar.`;
+      return changeParticipant(c, "removeParticipants", raw, "⚔️ Removido.");
     },
   });
   add({
@@ -275,19 +277,12 @@ module.exports = (reg) => {
     aliases: ["revoke"],
     permission: "admin",
     botAdmin: true,
-    description: "Solicita revogação do convite com confirmação",
+    description: "Revoga o convite do grupo na hora",
     run: async (c) => {
-      const invalid = confirmationSyntax(
-        c,
-        "resetlink",
-        c.pending?.get(`${c.chatId}:${c.actor}`),
-      );
-      if (invalid) return invalid;
-      c.pending.set(`${c.chatId}:${c.actor}`, {
-        type: "resetlink",
-        expires: Date.now() + 60000,
-      });
-      return `⚠️ Revogar convite? Use ${c.prefix}confirmar em 60 segundos ou ${c.prefix}cancelar.`;
+      const newCode = await c.chat.revokeInvite();
+      return typeof newCode === "string" && newCode.length > 0
+        ? "⚔️ Convite revogado."
+        : "⚠️ A solicitação foi enviada, mas o WhatsApp não confirmou o resultado. Confira o convite antes de repetir.";
     },
   });
   add({
@@ -303,59 +298,6 @@ module.exports = (reg) => {
       if (!operation || operation.expires < Date.now())
         return "Não há confirmação válida.";
       if (operation.type === "owner") return operation.action();
-      if (operation.type === "kick") {
-        if (
-          require("../core/privacy").isOwner(
-            c.store,
-            c.ownerId,
-            operation.id,
-          ) ||
-          operation.id === c.botId
-        )
-          return "⚠️ Alvo protegido.";
-        if (
-          !c.chat.participants.some(
-            (p) =>
-              p.id._serialized === operation.raw ||
-              p.id._serialized === operation.id,
-          )
-        )
-          return "Participante não encontrado no grupo.";
-        await c.chat.removeParticipants([operation.raw]);
-        return "⚔️ Solicitação de remoção enviada ao WhatsApp.";
-      }
-      if (["promote", "demote"].includes(operation.type)) {
-        if (
-          operation.type === "demote" &&
-          (require("../core/privacy").isOwner(
-            c.store,
-            c.ownerId,
-            operation.id,
-          ) ||
-            operation.id === c.botId)
-        )
-          return "⚠️ Alvo protegido.";
-        if (
-          !c.chat.participants.some(
-            (p) =>
-              p.id._serialized === operation.raw ||
-              p.id._serialized === operation.id,
-          )
-        )
-          return "Participante não encontrado no grupo.";
-        await c.chat[
-          operation.type === "promote"
-            ? "promoteParticipants"
-            : "demoteParticipants"
-        ]([operation.raw]);
-        return "⚔️ Solicitação enviada ao WhatsApp.";
-      }
-      if (operation.type === "resetlink") {
-        const newCode = await c.chat.revokeInvite();
-        return typeof newCode === "string" && newCode.length > 0
-          ? "⚔️ Convite revogado."
-          : "⚠️ A solicitação foi enviada, mas o WhatsApp não confirmou o resultado. Confira o convite antes de repetir.";
-      }
       return "Operação inválida.";
     },
   });
