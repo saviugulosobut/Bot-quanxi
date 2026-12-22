@@ -16,6 +16,7 @@ function pickDate(c) {
 }
 const safe = (text, max) =>
   String(text ?? "").replace(/https?:\/\/\S+|www\.\S+/gi, "").replace(/[@＠]/g, "").trim().slice(0, max);
+const keepFor = (days) => (days ? `por ${days} dias` : "até você apagar");
 
 module.exports = (reg) => {
   const add = (d) => reg.add({ category: "Dono", permission: "dono", ...d });
@@ -33,13 +34,13 @@ module.exports = (reg) => {
       switch (c.args[0].toLowerCase()) {
         case "on":
           c.store.setSetting(c.chatId, "archive:on", "on");
-          return `📝 Registro ligado. As mensagens de texto deste grupo (e legendas) passam a ser salvas no servidor do bot por ${days} dias, e só o proprietário pode lê-las. Quem quiser apagar as suas usa ${c.prefix}esquecer tudo.`;
+          return `📝 Registro ligado. As mensagens de texto deste grupo (e legendas) passam a ser salvas no servidor do bot ${keepFor(days)}, e só o proprietário pode lê-las. Quem quiser apagar as suas usa ${c.prefix}esquecer tudo.`;
         case "off":
           c.store.setSetting(c.chatId, "archive:on", "off");
-          return "📝 Registro desligado. O que já foi salvo continua até vencer a retenção; para apagar agora use apagar.";
+          return "📝 Registro desligado. O que já foi salvo continua guardado; para apagar agora use apagar.";
         case "status": {
           const saved = await log.listDays(root, c.chatId);
-          return `📝 Registro: ${log.isOn(c.store, c.chatId) ? "ligado" : "desligado"}\nRetenção: ${days} dias\nDias salvos: ${saved.length}${saved.length ? ` (${saved[0]} a ${saved.at(-1)})` : ""}`;
+          return `📝 Registro: ${log.isOn(c.store, c.chatId) ? "ligado" : "desligado"}\nRetenção: ${days ? `${days} dias` : "sem limite"}\nDias salvos: ${saved.length}${saved.length ? ` (${saved[0]} a ${saved.at(-1)})` : ""}`;
         }
         case "apagar": {
           const removed = await log.deleteGroup(root, c.chatId);
