@@ -97,6 +97,8 @@ async function main() {
           store.protect(botId);
           store.protect(raw);
           if (client.info?.lid) store.protect(client.info.lid);
+          // Grupos novos identificam os participantes por LID, não por número.
+          const botRawId = client.info?.lid || raw;
           await clearDelivery();
           if (!active()) return;
           const stopReminders = startDelivery(store, client, logger, {
@@ -120,7 +122,7 @@ async function main() {
             registry,
             ownerId,
             botId,
-            botRawId: raw,
+            botRawId,
             backupDir,
             lifecycle,
             logger,
@@ -132,7 +134,7 @@ async function main() {
             registry,
             ownerId,
             botId,
-            botRawId: raw,
+            botRawId,
             logger,
             isActive: active,
           });
